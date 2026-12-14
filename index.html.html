@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2: Atoms, Molecules, and Ions — General Chemistry for Pharmacy | UP</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --navy: #0F2942;
+      --navy-light: #1A3E61;
+      --navy-dark: #091B2C;
+      --teal: #0D7377;
+      --teal-light: #14919B;
+      --teal-soft: #E6F4F4;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --border: #DCE4EC;
+      --text: #1E293B;
+      --text-muted: #52637A;
+      --success: #15803D;
+      --success-bg: #ECFDF3;
+      --success-border: #A7F3D0;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --rose: #BE123C;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 41, 66, 0.06);
+      --shadow: 0 4px 14px rgba(15, 41, 66, 0.08);
+      --sidebar-w: 310px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--navy);
+      line-height: 1.3;
+      margin-top: 0;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Chemical Notation & Stacked Nuclide Styling */
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.48em; }
+    sub { bottom: -0.25em; }
+
+    .nuclide {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .nuclide-nums {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 0.68em;
+      line-height: 1.05;
+      margin-right: 2px;
+      font-weight: 600;
+    }
+    .nuclide-sym {
+      font-size: 1.05em;
+    }
+
+    /* ==========================================================================
+       APP LAYOUT (TWO-COLUMN LMS + MOBILE DRAWER)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Mobile Top Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .mobile-header-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-left: 10px;
+    }
+    .menu-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 44, 0.55);
+      z-index: 45;
+      backdrop-filter: blur(2px);
+    }
+    .sidebar-overlay.open { display: block; }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--navy);
+      color: #E2E8F0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: var(--navy-dark);
+    }
+    .uni-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5EEAD4;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .course-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+    }
+    .course-meta {
+      font-size: 0.78rem;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    /* Progress Section in Sidebar */
+    .sidebar-progress {
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      color: #CBD5E1;
+    }
+    .progress-track {
+      height: 8px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #14B8A6, #22C55E);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+    .exam-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.1);
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+    .exam-status-pill.passed {
+      background: rgba(21, 128, 61, 0.3);
+      color: #86EFAC;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+    }
+    .exam-status-pill.ready {
+      background: rgba(13, 115, 119, 0.45);
+      color: #5EEAD4;
+    }
+
+    /* Navigation List */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: #CBD5E1;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover:not(:disabled) {
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+    }
+    .nav-item.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(13, 115, 119, 0.35);
+    }
+    .nav-item.locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+    .nav-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .nav-label {
+      flex: 1;
+    }
+    .nav-sub {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    /* Sidebar Footer Utilities */
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: var(--navy-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      padding: 4px 2px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #475569;
+      border-radius: 20px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: #14B8A6; }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    .footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .util-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #E2E8F0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .util-btn:hover { background: rgba(255,255,255,0.16); }
+    .util-btn.danger:hover { background: rgba(190, 18, 60, 0.35); border-color: rgba(254, 205, 211, 0.4); }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 28px 32px 64px;
+      max-width: 1080px;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       CARDS, BANNERS, TABLES & CLINICAL CALLOUTS
+       ========================================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 55%, var(--teal) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 32px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-banner h1 { color: #FFFFFF; font-size: 1.85rem; margin-bottom: 8px; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #99F6E4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .hero-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .lesson-header {
+      border-bottom: 2px solid var(--teal-soft);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+    .lesson-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-navy { background: #E2E8F0; color: var(--navy); }
+    .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .objectives-box {
+      background: #F0F9FA;
+      border: 1px solid #B2E0E2;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    .objectives-box h3 {
+      font-size: 0.95rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .objectives-box ul { margin: 0; padding-left: 20px; }
+    .objectives-box li { margin-bottom: 5px; font-size: 0.93rem; }
+
+    .clinical-callout {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .clinical-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--amber);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .rx-pill {
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .worked-example {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+    .worked-example-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+
+    .mini-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .mini-card h4 { font-size: 0.98rem; margin-bottom: 6px; color: var(--navy); }
+    .mini-card p { margin: 0 0 8px; font-size: 0.9rem; }
+    .mini-card p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 600;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-light); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #166534; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ==========================================================================
+       INTERACTIVE WIDGETS (RUTHERFORD SVG, ISOTOPE EXPLORER, PERIODIC TABLE, TABS)
+       ========================================================================== */
+    .widget-box {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .widget-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .chip-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .chip-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    /* Mini Periodic Table */
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(26px, 1fr));
+      gap: 3px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .pt-cell {
+      aspect-ratio: 1 / 1.05;
+      min-width: 28px;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(15,41,66,0.12);
+      padding: 2px;
+      line-height: 1.05;
+      user-select: none;
+    }
+    .pt-cell .pt-z { font-size: 0.56rem; font-weight: 500; opacity: 0.78; }
+    .pt-empty { background: transparent; border: none; }
+    .pt-metal { background: #E0F2FE; color: #0C4A6E; }
+    .pt-nonmetal { background: #DCFCE7; color: #14532D; }
+    .pt-metalloid { background: #FEF3C7; color: #78350F; }
+    .pt-clickable {
+      cursor: pointer;
+      border: 2px solid var(--navy);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      transition: transform 0.12s;
+    }
+    .pt-clickable:hover { transform: scale(1.12); z-index: 2; }
+    .pt-clickable.selected {
+      background: var(--navy) !important;
+      color: #fff !important;
+      border-color: #14B8A6;
+    }
+    .pt-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .pt-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .pt-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
+
+    /* Tabs (Lesson 6) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* ==========================================================================
+       QUICK SELF-CHECK & EXAM QUESTION STYLES
+       ========================================================================== */
+    .selfcheck-section {
+      background: #FFFFFF;
+      border: 2px solid var(--teal-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 28px;
+    }
+    .q-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .q-prompt {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.14s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--teal); background: #F0FDFA; }
+    .option-btn.selected { border-color: var(--teal); background: var(--teal-soft); font-weight: 600; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+    .option-btn.incorrect { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); font-weight: 600; }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+    .feedback-box.correct { background: var(--success-bg); border: 1px solid var(--success-border); color: #14532D; }
+    .feedback-box.incorrect { background: var(--rose-bg); border: 1px solid var(--rose-border); color: #881337; }
+
+    .particle-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .input-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    .text-input {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      width: 100px;
+    }
+    .text-input.wide { width: 220px; }
+    .text-input:focus { outline: none; border-color: var(--teal); }
+
+    /* Exam Sticky Bar */
+    .exam-sticky-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Mastery Badge */
+    .mastery-badge {
+      background: linear-gradient(135deg, #064E3B 0%, #0D7377 60%, #15803D 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #86EFAC;
+    }
+    .mastery-badge h2 { color: #fff; margin: 10px 0 6px; font-size: 1.55rem; }
+
+    .fail-banner {
+      background: var(--rose-bg);
+      border: 2px solid var(--rose-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 44, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 660px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .mobile-header { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding: 20px 16px 56px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .exam-sticky-bar { top: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="menu-btn" id="mobileMenuBtn" aria-label="Open course menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="mobile-header-title">Unit 2: Atoms, Molecules, and Ions</div>
+    <span id="mobileProgressBadge" style="font-size:0.78rem;font-weight:700;color:#5EEAD4;">0/6</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="uni-badge">University of Puthisastra</div>
+        <div class="course-title">Unit 2: Atoms, Molecules, and Ions</div>
+        <div class="course-meta">General Chemistry for Pharmacy<br>Lecturer: MAO Kim Chhay • 2026–2027</div>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span>Lessons Completed</span>
+          <strong id="sidebarLessonCount">0 / 6</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarProgressFill"></div>
+        </div>
+        <div id="sidebarExamPill" class="exam-status-pill">Exam: Locked</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Course navigation"></nav>
+
+      <div class="sidebar-footer">
+        <div class="toggle-row">
+          <label for="instructorToggle" style="cursor:pointer;">Instructor Preview Toggle</label>
+          <label class="switch">
+            <input type="checkbox" id="instructorToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="footer-btns">
+          <button class="util-btn" id="openRefsBtn">References</button>
+          <button class="util-btn danger" id="openResetBtn">Reset Progress</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic View -->
+    <main class="main-content" id="mainContent"></main>
+  </div>
+
+  <!-- References Modal -->
+  <div class="modal-backdrop" id="refsModal" role="dialog" aria-modal="true" aria-labelledby="refsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="refsTitle" style="margin:0;">Course References (Unit 2)</h3>
+        <button class="close-btn" data-close="refsModal" aria-label="Close">✕</button>
+      </div>
+      <ol style="font-size:0.86rem; padding-left:20px; line-height:1.65; color:var(--text);">
+        <li>Chadwick, J. (1932). Possible existence of a neutron. <em>Nature</em>, 129, 312.</li>
+        <li>Chang, R. (2008). <em>General chemistry: The essential concepts</em> (5th ed.). McGraw-Hill.</li>
+        <li>Connelly, N. G., Damhus, T., Hartshorn, R. M., &amp; Hutton, A. T. (Eds.). (2005). <em>Nomenclature of inorganic chemistry: IUPAC recommendations 2005</em>. RSC Publishing.</li>
+        <li>European Directorate for the Quality of Medicines &amp; HealthCare (EDQM). (2025). Paracetamol (Monograph 0049). In <em>European Pharmacopoeia</em> (12th ed.). Council of Europe.</li>
+        <li>Geiger, H., &amp; Marsden, E. (1909). On a diffuse reflection of the α-particles. <em>Proceedings of the Royal Society of London. Series A</em>, 82, 495–500.</li>
+        <li>Graham, D. Y., &amp; Miftahussurur, M. (2018). <em>Helicobacter pylori</em> urease for diagnosis of <em>Helicobacter pylori</em> infection: A mini review. <em>Journal of Advanced Research</em>, 13, 51–57.</li>
+        <li>Mohr, P. J., Newell, D. B., Taylor, B. N., &amp; Tiesinga, E. (2025). CODATA recommended values of the fundamental physical constants: 2022. <em>Reviews of Modern Physics</em>, 97(2), Article 025002.</li>
+        <li>OECD. (2019). <em>The supply of medical isotopes: An economic diagnosis and possible solutions</em>. OECD Publishing.</li>
+        <li>Öhrström, L., &amp; Reedijk, J. (2016). Names and symbols of the elements with atomic numbers 113, 115, 117 and 118 (IUPAC Recommendations 2016). <em>Pure and Applied Chemistry</em>, 88(12), 1225–1229.</li>
+        <li>Rutherford, E. (1911). The scattering of α and β particles by matter and the structure of the atom. <em>Philosophical Magazine</em>, 21(125), 669–688.</li>
+        <li>Schmidt, C. (2017). First deuterated drug approved. <em>Nature Biotechnology</em>, 35(6), 493–494.</li>
+        <li>Thomson, J. J. (1897). Cathode rays. <em>Philosophical Magazine</em>, 44(269), 293–316.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (No native confirm/alert) -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="resetTitle" style="margin:0;">Reset Course Progress?</h3>
+        <button class="close-btn" data-close="resetModal" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:0.92rem; margin-bottom:20px;">This will clear all completed lessons, self-check answers, Final Mastery Exam attempts, and Unit 3 unlock status from this browser.</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" data-close="resetModal">Cancel</button>
+        <button class="btn" style="background:var(--rose);color:#fff;" id="confirmResetBtn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Notice Modal (Replaces alert) -->
+  <div class="modal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="noticeTitle" style="margin:0;">Notice</h3>
+        <button class="close-btn" data-close="noticeModal" aria-label="Close">✕</button>
+      </div>
+      <p id="noticeMessage" style="font-size:0.92rem; margin-bottom:20px;"></p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" data-close="noticeModal">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       STATE MANAGEMENT & PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'up_chem_unit2_lms_v1';
+
+    const DEFAULT_STATE = {
+      currentView: 'overview', // 'overview', 'lesson-1'..'lesson-6', 'exam', 'unit3'
+      completedLessons: [],    // e.g. [1, 2, 3]
+      selfChecks: {},          // { '1-0': { answered: true, correct: true, value: ... } }
+      instructorPreview: false,
+      exam: {
+        answers: {},           // { 0: 1, 1: 2, ... }
+        submitted: false,
+        attempts: 0,
+        bestScore: null,
+        lastScore: null,
+        passed: false
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          exam: { ...DEFAULT_STATE.exam, ...(parsed.exam || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* Ignore storage quota errors */ }
+    }
+
+    /* Helper for stacked nuclide HTML */
+    function nuc(A, Z, sym, charge = '') {
+      return `<span class="nuclide"><span class="nuclide-nums"><span>${A}</span><span>${Z}</span></span><span class="nuclide-sym">${sym}${charge ? `<sup>${charge}</sup>` : ''}</span></span>`;
+    }
+
+    /* ==========================================================================
+       COURSE METADATA & LESSON SELF-CHECK DEFINITIONS
+       ========================================================================== */
+    const LESSON_TITLES = {
+      1: "Dalton's Atomic Theory & Foundational Laws",
+      2: "Structure of the Atom & Subatomic Particles",
+      3: "Atomic Number, Mass Number & Isotopes in Pharmacy",
+      4: "The Periodic Table & Ion Prediction",
+      5: "Molecules, Ions & Compound Types",
+      6: "Chemical Formulas & IUPAC Nomenclature"
+    };
+
+    const SELF_CHECKS = {
+      1: [
+        {
+          type: 'mcq',
+          prompt: "1. Which of Dalton's hypotheses is directly contradicted by the existence of isotopes such as <sup>12</sup>C and <sup>14</sup>C?",
+          options: [
+            "Hypothesis 1: Elements are composed of extremely small particles called atoms.",
+            "Hypothesis 2: All atoms of a given element are identical in size, mass, and chemical properties.",
+            "Hypothesis 3: Compounds contain atoms of more than one element in whole-number ratios.",
+            "Hypothesis 4: Chemical reactions only separate, combine, or rearrange atoms."
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> Isotopes are atoms of the same element (same number of protons) that have <em>different masses</em> due to different numbers of neutrons. This directly revises <strong>Hypothesis 2</strong>, which assumed all atoms of an element had identical mass."
+        },
+        {
+          type: 'mcq',
+          prompt: "2. Pure water samples collected from different countries always contain 88.8% oxygen and 11.2% hydrogen by mass. Which law does this illustrate?",
+          options: [
+            "Law of Definite Proportions (Proust, 1799)",
+            "Law of Multiple Proportions (Dalton)",
+            "Law of Conservation of Mass (Lavoisier)",
+            "Law of Nuclear Transmutation"
+          ],
+          correct: 0,
+          explanation: "<strong>Step-by-step:</strong> Joseph Proust's <strong>Law of Definite Proportions (1799)</strong> states that different samples of the same compound always contain its constituent elements in the exact same proportion by mass."
+        },
+        {
+          type: 'mcq',
+          prompt: "3. Carbon forms CO and CO<sub>2</sub>. For 1.00 g of carbon, CO<sub>2</sub> contains twice the mass of oxygen found in CO. Which law explains this 1 : 2 ratio?",
+          options: [
+            "Law of Conservation of Mass",
+            "Law of Definite Proportions",
+            "Law of Multiple Proportions",
+            "Avogadro's Law"
+          ],
+          correct: 2,
+          explanation: "<strong>Step-by-step:</strong> When two elements form more than one compound (like CO and CO<sub>2</sub>), the masses of one element combining with a fixed mass of the other are in small whole-number ratios (here 1 : 2). This is Dalton's <strong>Law of Multiple Proportions</strong>."
+        },
+        {
+          type: 'mcq',
+          prompt: "4. Which statement accurately summarizes the modern status of Dalton's Hypothesis 4?",
+          options: [
+            "It has been completely disproved for all chemical and physical processes.",
+            "It is valid for all chemical reactions, but nuclear reactions can convert one element into another.",
+            "It only applies to noble gases and ionic salts.",
+            "It was revised because atoms are destroyed during combustion."
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> In ordinary <strong>chemical reactions</strong>, atoms are never created or destroyed (Conservation of Mass holds). However, <strong>nuclear reactions</strong> (radioactivity, nuclear medicine) can transmute one element into another."
+        }
+      ],
+      2: [
+        {
+          type: 'mcq',
+          prompt: "1. In Rutherford's gold-foil experiment, why did a very small fraction of α-particles bounce straight back?",
+          options: [
+            "They collided with orbiting electrons.",
+            "They struck a tiny, extremely dense, positively charged central nucleus.",
+            "Gold foil is completely solid with no empty space.",
+            "α-particles are negatively charged and were attracted to the foil."
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> Positively charged α-particles only recoil straight back when they hit a concentrated region of positive charge and high mass—proving the existence of a tiny, extremely dense, positively charged <strong>nucleus</strong>."
+        },
+        {
+          type: 'mcq',
+          prompt: "2. Who determined the electrical charge of a single electron (~1.60 × 10<sup>−19</sup> C) using the oil-drop experiment?",
+          options: [
+            "J. J. Thomson",
+            "Ernest Rutherford",
+            "R. A. Millikan",
+            "James Chadwick"
+          ],
+          correct: 2,
+          explanation: "<strong>Step-by-step:</strong> J. J. Thomson measured the electron's charge-to-mass ratio (1897), whereas <strong>R. A. Millikan (1908–1917)</strong> used his famous oil-drop experiments to measure the exact charge of a single electron (1.60 × 10<sup>−19</sup> C)."
+        },
+        {
+          type: 'mcq',
+          prompt: "3. Which subatomic particle has no electrical charge and is slightly heavier than a proton?",
+          options: [
+            "Electron (e<sup>−</sup>)",
+            "Proton (p)",
+            "Neutron (n)",
+            "Alpha particle (α)"
+          ],
+          correct: 2,
+          explanation: "<strong>Step-by-step:</strong> The <strong>neutron (n)</strong>, discovered by James Chadwick in 1932, has a charge of 0 and a mass of 1.6749 × 10<sup>−27</sup> kg—slightly heavier than a proton (1.6726 × 10<sup>−27</sup> kg)."
+        },
+        {
+          type: 'mcq',
+          prompt: "4. Approximately how many times heavier is a proton than an electron, and where is >99.9% of an atom's mass located?",
+          options: [
+            "~1836 times heavier; inside the nucleus",
+            "~100 times heavier; in the electron cloud",
+            "Equal in mass; evenly distributed throughout the atom",
+            "~20,000 times heavier; outside the nucleus"
+          ],
+          correct: 0,
+          explanation: "<strong>Step-by-step:</strong> Dividing proton mass (1.6726 × 10<sup>−27</sup> kg) by electron mass (9.109 × 10<sup>−31</sup> kg) gives <strong>≈ 1836</strong>. Because both protons and neutrons reside in the nucleus, <strong>>99.9%</strong> of an atom's mass is in the nucleus."
+        }
+      ],
+      3: [
+        {
+          type: 'particles',
+          prompt: `1. Calculate the protons, neutrons, and electrons in a neutral ${nuc(13, 6, 'C')} atom (used in <em>H. pylori</em> breath tests):`,
+          expected: { p: 6, n: 7, e: 6 },
+          explanation: `<strong>Step-by-step:</strong> For ${nuc(13, 6, 'C')}, atomic number <em>Z</em> = 6 → <strong>6 protons</strong>. Neutrons = <em>A</em> − <em>Z</em> = 13 − 6 = <strong>7 neutrons</strong>. Because the atom is neutral, electrons = <em>Z</em> = <strong>6 electrons</strong>.`
+        },
+        {
+          type: 'mcq',
+          prompt: "2. How do <sup>12</sup>C and <sup>14</sup>C differ structurally, and do they react differently?",
+          options: [
+            "They have different numbers of protons and react completely differently.",
+            "They have the same 6 protons and 6 electrons, but <sup>14</sup>C has 2 more neutrons; chemically they are almost identical, though <sup>14</sup>C is radioactive.",
+            "<sup>14</sup>C has 2 more electrons than <sup>12</sup>C, making it a negative ion.",
+            "They have the same mass number but different atomic numbers."
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> Both are carbon (<em>Z</em> = 6), so both have 6 protons and 6 electrons. <sup>12</sup>C has 6 neutrons while <sup>14</sup>C has 8 neutrons (2 more). Chemical behavior is governed by electrons (<em>Z</em>), so their chemistry is almost identical; <sup>14</sup>C is radioactive."
+        },
+        {
+          type: 'mcq',
+          prompt: "3. Why is the <sup>13</sup>C-urea breath test safe for pregnant patients and children with respect to radiation?",
+          options: [
+            "<sup>13</sup>C is a stable, non-radioactive isotope of carbon.",
+            "<sup>13</sup>C is never absorbed into the stomach.",
+            "Urease destroys all radioactivity in the stomach.",
+            "<sup>13</sup>C emits only harmless alpha particles."
+          ],
+          correct: 0,
+          explanation: "<strong>Step-by-step:</strong> Unlike <sup>14</sup>C, <strong><sup>13</sup>C is a stable (non-radioactive) isotope</strong>. Bacterial urease from <em>H. pylori</em> breaks down <sup>13</sup>C-urea to release <sup>13</sup>CO<sub>2</sub> in the breath with zero radiation exposure."
+        },
+        {
+          type: 'mcq',
+          prompt: "4. Which statement about Technetium-99m and deutetrabenazine is correct?",
+          options: [
+            "<sup>99m</sup>Tc is a non-radioactive antacid, while deutetrabenazine is a breath test.",
+            "<sup>99m</sup>Tc is used in ~85% of nuclear diagnostic scans, while deutetrabenazine substitutes <sup>2</sup>H for <sup>1</sup>H to modify drug metabolism.",
+            "Deutetrabenazine uses radioactive tritium (<sup>3</sup>H) to destroy cancer cells.",
+            "<sup>99m</sup>Tc is an isotope of carbon used in X-ray contrast agents."
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> <strong>Technetium-99m</strong> accounts for ~85% of nuclear-medicine diagnostic scans (~30 million/year; OECD 2019). <strong>Deutetrabenazine</strong> (2017) was the first FDA-approved deuterated drug, replacing specific <sup>1</sup>H atoms with stable deuterium (<sup>2</sup>H) to alter metabolism."
+        }
+      ],
+      4: [
+        {
+          type: 'mcq',
+          prompt: "1. Which IUPAC group consists of reactive nonmetals that form −1 ions, including chlorine in 0.9% saline and fluorine in dental care?",
+          options: [
+            "Group 1 — Alkali metals",
+            "Group 2 — Alkaline earth metals",
+            "Group 17 — Halogens",
+            "Group 18 — Noble gases"
+          ],
+          correct: 2,
+          explanation: "<strong>Step-by-step:</strong> <strong>Group 17 (7A), the Halogens</strong> (F, Cl, Br, I, At), are reactive nonmetals that gain 1 electron to form −1 anions (Cl<sup>−</sup> in 0.9% saline, F<sup>−</sup> in dental products)."
+        },
+        {
+          type: 'mcq',
+          prompt: "2. Magnesium (Mg) is in Group 2. What ion does it form, and what is a common clinical use?",
+          options: [
+            "Mg<sup>+</sup>; used in mood disorder therapy",
+            "Mg<sup>2+</sup>; used in Mg(OH)<sub>2</sub> antacids and MgSO<sub>4</sub>",
+            "Mg<sup>2−</sup>; used as an inhaled anesthetic",
+            "Mg<sup>3+</sup>; used in dental fluoride gels"
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> Group 2 (alkaline earth metals) lose 2 electrons to form <strong>+2 cations</strong>. Magnesium forms <strong>Mg<sup>2+</sup></strong>, used clinically in Mg(OH)<sub>2</sub> antacids and MgSO<sub>4</sub>."
+        },
+        {
+          type: 'mcq',
+          prompt: "3. How are the 118 named elements organized in the modern periodic table?",
+          options: [
+            "By increasing atomic mass into 18 periods and 7 groups",
+            "By increasing atomic number (Z) into 7 periods and 18 groups",
+            "Alphabetically into metals and nonmetals",
+            "By melting point into 8 main columns"
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> The modern periodic table arranges all 118 named elements by <strong>increasing atomic number (Z)</strong> into <strong>7 horizontal rows (periods)</strong> and <strong>18 vertical columns (groups 1–18, IUPAC)</strong>."
+        },
+        {
+          type: 'mcq',
+          prompt: "4. Which Group 18 element is mixed with oxygen (heliox) to assist patients with breathing difficulties?",
+          options: [
+            "Neon (Ne)",
+            "Argon (Ar)",
+            "Helium (He)",
+            "Xenon (Xe)"
+          ],
+          correct: 2,
+          explanation: "<strong>Step-by-step:</strong> <strong>Helium (He)</strong> is a Group 18 noble gas. Its chemical inertness and very low density allow helium–oxygen mixtures (<strong>heliox</strong>) to flow more easily through narrowed airways."
+        }
+      ],
+      5: [
+        {
+          type: 'particles',
+          prompt: `1. Calculate the protons, neutrons, and electrons in an iron(II) ion, ${nuc(56, 26, 'Fe', '2+')}:`,
+          expected: { p: 26, n: 30, e: 24 },
+          explanation: `<strong>Step-by-step:</strong> <em>Z</em> = 26 → <strong>26 protons</strong>. Neutrons = 56 − 26 = <strong>30 neutrons</strong>. Using <em>e</em><sup>−</sup> = <em>Z</em> − (charge) = 26 − (+2) = <strong>24 electrons</strong>.`
+        },
+        {
+          type: 'particles',
+          prompt: `2. Calculate the protons, neutrons, and electrons in an aluminium ion, ${nuc(27, 13, 'Al', '3+')}:`,
+          expected: { p: 13, n: 14, e: 10 },
+          explanation: `<strong>Step-by-step:</strong> <em>Z</em> = 13 → <strong>13 protons</strong>. Neutrons = 27 − 13 = <strong>14 neutrons</strong>. Electrons = 13 − (+3) = <strong>10 electrons</strong>.`
+        },
+        {
+          type: 'mcq',
+          prompt: "3. Which pair represents allotropes of the same element?",
+          options: [
+            "CO and CO<sub>2</sub>",
+            "O<sub>2</sub> and O<sub>3</sub>",
+            "Na<sup>+</sup> and Cl<sup>−</sup>",
+            "<sup>12</sup>C and <sup>14</sup>C"
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> <strong>Allotropes</strong> are distinct structural forms of the same element—such as dioxygen (<strong>O<sub>2</sub></strong>) and ozone (<strong>O<sub>3</sub></strong>), or diamond and graphite."
+        },
+        {
+          type: 'mcq',
+          prompt: "4. Why does NaCl melt at 801 °C whereas paracetamol melts around 169 °C?",
+          options: [
+            "NaCl is an ionic compound held by strong electrostatic forces in a 3D lattice, while paracetamol is a molecular compound made of discrete covalently bonded molecules.",
+            "Paracetamol has a smaller molecular formula than NaCl.",
+            "NaCl contains covalent bonds while paracetamol contains ionic bonds.",
+            "Molecular compounds always have higher melting points than ionic compounds."
+          ],
+          correct: 0,
+          explanation: "<strong>Step-by-step:</strong> Ionic compounds like NaCl form extended 3D crystal lattices held by strong electrostatic attractions (high m.p., 801 °C). Molecular compounds like paracetamol (C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>) consist of discrete molecules with weaker intermolecular forces (m.p. ≈ 169 °C)."
+        }
+      ],
+      6: [
+        {
+          type: 'text',
+          prompt: "1. Write the chemical formula of <strong>aluminium hydroxide</strong> (an antacid made from Al<sup>3+</sup> and OH<sup>−</sup>):",
+          placeholder: "e.g., Mg(OH)2",
+          accepted: ['al(oh)3'],
+          explanation: "<strong>Step-by-step:</strong> Aluminium has a +3 charge (Al<sup>3+</sup>) and hydroxide has a −1 charge (OH<sup>−</sup>). Three OH<sup>−</sup> ions are needed to balance one Al<sup>3+</sup>: (+3) + 3(−1) = 0. Because OH<sup>−</sup> is a polyatomic ion and more than one is needed, enclose it in brackets: <strong>Al(OH)<sub>3</sub></strong>."
+        },
+        {
+          type: 'mcq',
+          prompt: "2. What is the empirical formula of ascorbic acid (vitamin C), C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>?",
+          options: [
+            "C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>",
+            "C<sub>3</sub>H<sub>4</sub>O<sub>3</sub>",
+            "CH<sub>2</sub>O",
+            "C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>"
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> Divide all subscripts in C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> by their greatest common factor (2): 6÷2 = 3, 8÷2 = 4, 6÷2 = 3 → <strong>C<sub>3</sub>H<sub>4</sub>O<sub>3</sub></strong>."
+        },
+        {
+          type: 'mcq',
+          prompt: "3. What is the systematic IUPAC name of FeCl<sub>2</sub>?",
+          options: [
+            "iron chloride",
+            "iron(II) chloride",
+            "iron(III) chloride",
+            "iron dichloride"
+          ],
+          correct: 1,
+          explanation: "<strong>Step-by-step:</strong> Iron forms more than one cation, so we use the Stock system (Roman numerals). Two Cl<sup>−</sup> ions give a total charge of −2, so Fe must be +2 → <strong>iron(II) chloride</strong>."
+        },
+        {
+          type: 'mcq',
+          prompt: "4. Which acid name correctly corresponds to H<sub>2</sub>SO<sub>3</sub> (derived from the sulfite ion, SO<sub>3</sub><sup>2−</sup>)?",
+          options: [
+            "hydrosulfuric acid",
+            "sulfuric acid",
+            "sulfurous acid",
+            "persulfuric acid"
+          ],
+          correct: 2,
+          explanation: "<strong>Step-by-step:</strong> For oxoacids, an anion ending in <strong>-ite</strong> (sulfite, SO<sub>3</sub><sup>2−</sup>) changes to <strong>-ous acid</strong> → <strong>sulfurous acid</strong> (whereas sulfate SO<sub>4</sub><sup>2−</sup> gives sulfuric acid, H<sub>2</sub>SO<sub>4</sub>)."
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       18-QUESTION FINAL MASTERY EXAM (3 QUESTIONS PER LESSON)
+       ========================================================================== */
+    const EXAM_QUESTIONS = [
+      // Lesson 1
+      {
+        lesson: 1,
+        prompt: "Discovery of electrons, protons, and neutrons required revising which of Dalton's hypotheses?",
+        options: [
+          "Hypothesis 1: Atoms are indivisible particles.",
+          "Hypothesis 2: All atoms of an element have identical mass.",
+          "Hypothesis 3: Compounds contain atoms in whole-number ratios.",
+          "Hypothesis 4: Atoms are not created or destroyed in chemical reactions."
+        ],
+        correct: 0,
+        working: "Dalton's Hypothesis 1 treated atoms as indivisible. Thomson (1897), Rutherford (1911), and Chadwick (1932) proved atoms are composed of smaller subatomic particles (e<sup>−</sup>, p, n)."
+      },
+      {
+        lesson: 1,
+        prompt: "Nitrogen and oxygen form NO and NO<sub>2</sub>. For a fixed mass of nitrogen, the mass of oxygen in NO<sub>2</sub> is exactly double that in NO. Which law does this demonstrate?",
+        options: [
+          "Law of Conservation of Mass",
+          "Law of Definite Proportions",
+          "Law of Multiple Proportions",
+          "Periodic Law"
+        ],
+        correct: 2,
+        working: "When two elements form more than one compound (NO and NO<sub>2</sub>), the masses of one element combining with a fixed mass of the other are in small whole-number ratios (1 : 2) — the <strong>Law of Multiple Proportions</strong>."
+      },
+      {
+        lesson: 1,
+        prompt: "In a closed reaction vessel, 12.0 g of reactant X completely combines with 18.0 g of reactant Y to form one product. By Lavoisier's Law of Conservation of Mass, what is the product mass?",
+        options: [
+          "6.0 g",
+          "18.0 g",
+          "30.0 g",
+          "36.0 g"
+        ],
+        correct: 2,
+        working: "By Lavoisier's Law of Conservation of Mass, total mass of reactants = total mass of products: 12.0 g + 18.0 g = <strong>30.0 g</strong>."
+      },
+      // Lesson 2
+      {
+        lesson: 2,
+        prompt: "In Geiger, Marsden, and Rutherford's gold-foil experiment, why did most α-particles pass straight through the foil?",
+        options: [
+          "α-particles are smaller than electrons.",
+          "Most of the volume of an atom is empty space.",
+          "Gold atoms have no protons.",
+          "The gold foil repelled only neutrons."
+        ],
+        correct: 1,
+        working: "Because the vast majority of α-particles passed undeflected through the gold foil, Rutherford concluded that <strong>most of the atom is empty space</strong>."
+      },
+      {
+        lesson: 2,
+        prompt: "Which scientist discovered the neutron in 1932 by bombarding beryllium with α-particles?",
+        options: [
+          "J. J. Thomson",
+          "R. A. Millikan",
+          "Ernest Rutherford",
+          "James Chadwick"
+        ],
+        correct: 3,
+        working: "In 1932, <strong>James Chadwick</strong> bombarded beryllium with α-particles and detected neutral particles slightly heavier than protons — the neutron."
+      },
+      {
+        lesson: 2,
+        prompt: "Which statement accurately compares the three subatomic particles?",
+        options: [
+          "Protons and neutrons reside in the nucleus and account for >99.9% of atomic mass, while electrons orbit outside with a relative charge of −1.",
+          "Electrons and protons reside in the nucleus, while neutrons orbit outside.",
+          "Protons have a relative charge of −1 and are 1836 times lighter than electrons.",
+          "Neutrons have a charge of +1 and are located outside the nucleus."
+        ],
+        correct: 0,
+        working: "Protons (+1) and neutrons (0) are in the nucleus and carry >99.9% of the atom's mass; electrons (−1) occupy the space outside the nucleus."
+      },
+      // Lesson 3
+      {
+        lesson: 3,
+        prompt: `How many protons, neutrons, and electrons are in a neutral ${nuc(35, 17, 'Cl')} atom?`,
+        options: [
+          "17 p, 35 n, 17 e<sup>−</sup>",
+          "17 p, 18 n, 17 e<sup>−</sup>",
+          "18 p, 17 n, 18 e<sup>−</sup>",
+          "35 p, 17 n, 18 e<sup>−</sup>"
+        ],
+        correct: 1,
+        working: "<em>Z</em> = 17 → 17 protons. Neutrons = <em>A</em> − <em>Z</em> = 35 − 17 = 18 neutrons. Neutral atom → electrons = <em>Z</em> = 17 e<sup>−</sup>."
+      },
+      {
+        lesson: 3,
+        prompt: "Why do <sup>12</sup>C, <sup>13</sup>C, and <sup>14</sup>C exhibit almost identical chemical properties?",
+        options: [
+          "They have the exact same number of neutrons.",
+          "They share the same atomic number (Z = 6) and therefore the same number of electrons, which govern chemical behavior.",
+          "All three isotopes are equally radioactive.",
+          "They have the same mass number (A = 12)."
+        ],
+        correct: 1,
+        working: "Chemistry is governed primarily by electrons. Because all carbon isotopes share <em>Z</em> = 6 (6 protons and 6 electrons), they have almost identical chemical properties."
+      },
+      {
+        lesson: 3,
+        prompt: "Which statement accurately describes a clinical application of isotopes in pharmacy/medicine?",
+        options: [
+          "The <sup>13</sup>C-urea breath test uses stable, non-radioactive <sup>13</sup>C to detect <em>Helicobacter pylori</em> via exhaled <sup>13</sup>CO<sub>2</sub>.",
+          "Technetium-99m is a stable isotope used exclusively in antacid tablets.",
+          "Deutetrabenazine replaces carbon-12 with radioactive carbon-14.",
+          "Tritium (<sup>3</sup>H) is the most abundant natural isotope of hydrogen (99.98%)."
+        ],
+        correct: 0,
+        working: "In the <sup>13</sup>C-urea breath test, bacterial urease from <em>H. pylori</em> releases <sup>13</sup>CO<sub>2</sub> from stable, non-radioactive <sup>13</sup>C-urea."
+      },
+      // Lesson 4
+      {
+        lesson: 4,
+        prompt: "Calcium (Z = 20) belongs to Group 2 (alkaline earth metals). What ion does it form in antacids and supplements?",
+        options: [
+          "Ca<sup>+</sup>",
+          "Ca<sup>2+</sup>",
+          "Ca<sup>2−</sup>",
+          "Ca<sup>3+</sup>"
+        ],
+        correct: 1,
+        working: "Group 2 alkaline earth metals (Be, Mg, Ca, Sr, Ba, Ra) lose 2 electrons to form <strong>+2 cations</strong> → <strong>Ca<sup>2+</sup></strong>."
+      },
+      {
+        lesson: 4,
+        prompt: "Which group of elements consists of reactive nonmetals that typically form −1 anions (including elements used in 0.9% saline and dental fluoride)?",
+        options: [
+          "Group 1 — Alkali metals",
+          "Group 2 — Alkaline earth metals",
+          "Group 17 — Halogens",
+          "Group 18 — Noble gases"
+        ],
+        correct: 2,
+        working: "<strong>Group 17 (7A) Halogens</strong> (F, Cl, Br, I, At) are reactive nonmetals forming −1 anions such as Cl<sup>−</sup> (saline) and F<sup>−</sup> (dental fluoride)."
+      },
+      {
+        lesson: 4,
+        prompt: "Which classification best describes elements along the periodic table's staircase border such as Silicon (Si) and Germanium (Ge)?",
+        options: [
+          "Alkali metals",
+          "Noble gases",
+          "Metalloids",
+          "Halogens"
+        ],
+        correct: 2,
+        working: "Elements along the staircase boundary (B, Si, Ge, As, Sb, Te) have intermediate properties and are classified as <strong>metalloids</strong>."
+      },
+      // Lesson 5
+      {
+        lesson: 5,
+        prompt: `How many protons, neutrons, and electrons are in a chloride ion, ${nuc(37, 17, 'Cl', '−')}?`,
+        options: [
+          "17 p, 20 n, 16 e<sup>−</sup>",
+          "17 p, 20 n, 18 e<sup>−</sup>",
+          "17 p, 37 n, 18 e<sup>−</sup>",
+          "20 p, 17 n, 18 e<sup>−</sup>"
+        ],
+        correct: 1,
+        working: "<em>Z</em> = 17 → 17 protons. Neutrons = 37 − 17 = 20. Electrons = <em>Z</em> − (charge) = 17 − (−1) = 17 + 1 = <strong>18 e<sup>−</sup></strong>."
+      },
+      {
+        lesson: 5,
+        prompt: `How many protons, neutrons, and electrons are in an iron(II) ion, ${nuc(56, 26, 'Fe', '2+')}?`,
+        options: [
+          "26 p, 30 n, 24 e<sup>−</sup>",
+          "26 p, 30 n, 28 e<sup>−</sup>",
+          "26 p, 56 n, 24 e<sup>−</sup>",
+          "30 p, 26 n, 24 e<sup>−</sup>"
+        ],
+        correct: 0,
+        working: "<em>Z</em> = 26 → 26 protons. Neutrons = 56 − 26 = 30. Electrons = <em>Z</em> − (charge) = 26 − (+2) = <strong>24 e<sup>−</sup></strong>."
+      },
+      {
+        lesson: 5,
+        prompt: "Which statement accurately distinguishes ionic compounds from molecular compounds?",
+        options: [
+          "Ionic compounds consist of discrete covalently bonded molecules with low melting points.",
+          "Ionic compounds consist of cations and anions in a 3D lattice with high melting points, whereas molecular compounds consist of discrete covalently bonded molecules.",
+          "Molecular compounds are always composed of a metal and a nonmetal.",
+          "Ionic compounds never dissolve in water."
+        ],
+        correct: 1,
+        working: "Ionic compounds (e.g., NaCl, m.p. 801 °C) form 3D lattices of cations and anions via electrostatic attraction; molecular compounds (e.g., paracetamol, m.p. ≈169 °C) consist of discrete covalently bonded molecules."
+      },
+      // Lesson 6
+      {
+        lesson: 6,
+        prompt: "What is the correct chemical formula for calcium phosphate, formed from Ca<sup>2+</sup> and PO<sub>4</sub><sup>3−</sup> ions?",
+        options: [
+          "CaPO<sub>4</sub>",
+          "Ca<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub>",
+          "Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>",
+          "Ca<sub>3</sub>PO<sub>4</sub>"
+        ],
+        correct: 2,
+        working: "Balance charges: 3 × (+2) = +6 and 2 × (−3) = −6 → (+6) + (−6) = 0. Enclose PO<sub>4</sub> in brackets: <strong>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></strong>."
+      },
+      {
+        lesson: 6,
+        prompt: "What is the systematic IUPAC name of MgSO<sub>4</sub>·7H<sub>2</sub>O?",
+        options: [
+          "magnesium sulfite heptahydrate",
+          "magnesium sulfate heptahydrate",
+          "magnesium(II) sulfate hexahydrate",
+          "magnesium sulfide pentahydrate"
+        ],
+        correct: 1,
+        working: "Mg<sup>2+</sup> is magnesium (fixed +2 charge, no Roman numeral), SO<sub>4</sub><sup>2−</sup> is sulfate, and 7 H<sub>2</sub>O is heptahydrate → <strong>magnesium sulfate heptahydrate</strong>."
+      },
+      {
+        lesson: 6,
+        prompt: "Which formula and IUPAC name pair is matched CORRECTLY?",
+        options: [
+          "N<sub>2</sub>O<sub>4</sub> — dinitrogen tetraoxide",
+          "FeCl<sub>3</sub> — iron(II) chloride",
+          "H<sub>2</sub>SO<sub>4</sub> — sulfurous acid",
+          "Mg(OH)<sub>2</sub> — magnesium oxide"
+        ],
+        correct: 0,
+        working: "<strong>N<sub>2</sub>O<sub>4</sub></strong> uses Greek prefixes di- (2) and tetra- (4): <strong>dinitrogen tetraoxide</strong> (IUPAC retains the vowel). FeCl<sub>3</sub> is iron(III) chloride; H<sub>2</sub>SO<sub>4</sub> is sulfuric acid; Mg(OH)<sub>2</sub> is magnesium hydroxide."
+      }
+    ];
+
+    /* ==========================================================================
+       INTERACTIVE DATA (ISOTOPE EXPLORER & PERIODIC TABLE)
+       ========================================================================== */
+    const ISOTOPES_DATA = [
+      { id: 'Cl35', label: '³⁵Cl', A: 35, Z: 17, sym: 'Cl', name: 'Chlorine-35', p: 17, n: 18, e: 17, status: 'Stable (75.8% natural)', role: 'Worked example from lecture slides; Cl⁻ is the major anion in 0.9% normal saline.' },
+      { id: 'H1', label: '¹H (Protium)', A: 1, Z: 1, sym: 'H', name: 'Hydrogen-1 (Protium)', p: 1, n: 0, e: 1, status: 'Stable (≈99.98% natural)', role: 'The most abundant isotope of hydrogen; uniquely has 0 neutrons.' },
+      { id: 'H2', label: '²H (Deuterium, D)', A: 2, Z: 1, sym: 'H', name: 'Hydrogen-2 (Deuterium)', p: 1, n: 1, e: 1, status: 'Stable', role: 'Used in heavy water (D₂O) and deuterated drugs like deutetrabenazine (2017) to slow metabolism.' },
+      { id: 'H3', label: '³H (Tritium, T)', A: 3, Z: 1, sym: 'H', name: 'Hydrogen-3 (Tritium)', p: 1, n: 2, e: 1, status: 'Radioactive', role: 'Radioactive isotope of hydrogen used in biomedical tracer research.' },
+      { id: 'C12', label: '¹²C', A: 12, Z: 6, sym: 'C', name: 'Carbon-12', p: 6, n: 6, e: 6, status: 'Stable (98.9% natural)', role: 'Primary carbon isotope forming the backbone of organic drug molecules.' },
+      { id: 'C13', label: '¹³C', A: 13, Z: 6, sym: 'C', name: 'Carbon-13', p: 6, n: 7, e: 6, status: 'Stable (Non-radioactive)', role: 'Used in the ¹³C-urea breath test to safely detect Helicobacter pylori infection.' },
+      { id: 'C14', label: '¹⁴C', A: 14, Z: 6, sym: 'C', name: 'Carbon-14', p: 6, n: 8, e: 6, status: 'Radioactive', role: 'Behaves chemically like ¹²C and ¹³C; used in radiocarbon dating and drug metabolism tracer studies.' },
+      { id: 'Tc99m', label: '⁹⁹ᵐTc', A: '99m', Z: 43, sym: 'Tc', name: 'Technetium-99m', p: 43, n: 56, e: 43, status: 'Radioactive (Metastable)', role: 'Used in ≈85% of nuclear-medicine diagnostic imaging scans worldwide (~30 million scans/year).' }
+    ];
+
+    const PT_PHARMACY = {
+      H:  { z: 1,  name: 'Hydrogen',   grp: 'Group 1 (Nonmetal)', cls: 'Nonmetal', ion: 'H⁺ (in acids)', rx: 'Yielded by acids such as gastric HCl(aq); isotopes ¹H, ²H (deutetrabenazine), ³H.' },
+      He: { z: 2,  name: 'Helium',     grp: 'Group 18 (Noble gas)', cls: 'Nonmetal', ion: 'None (inert)', rx: 'Helium–oxygen mixtures (heliox) for breathing support in airway obstruction.' },
+      Li: { z: 3,  name: 'Lithium',    grp: 'Group 1 (Alkali metal)', cls: 'Metal', ion: 'Li⁺', rx: 'Lithium carbonate (Li₂CO₃) used in mood disorders.' },
+      C:  { z: 6,  name: 'Carbon',     grp: 'Group 14', cls: 'Nonmetal', ion: 'Covalent bonding', rx: 'Backbone of drugs (paracetamol, aspirin); ¹³C-urea breath test for H. pylori.' },
+      N:  { z: 7,  name: 'Nitrogen',   grp: 'Group 15', cls: 'Nonmetal', ion: 'N³⁻ / NH₄⁺', rx: 'Nitrous oxide (N₂O) anaesthetic gas; ammonium chloride (NH₄Cl).' },
+      O:  { z: 8,  name: 'Oxygen',     grp: 'Group 16', cls: 'Nonmetal', ion: 'O²⁻', rx: 'Medical O₂; present in water, oxides, hydroxides, and oxoacids.' },
+      F:  { z: 9,  name: 'Fluorine',   grp: 'Group 17 (Halogen)', cls: 'Nonmetal', ion: 'F⁻', rx: 'Sodium fluoride (NaF) in dental products to prevent caries.' },
+      Na: { z: 11, name: 'Sodium',     grp: 'Group 1 (Alkali metal)', cls: 'Metal', ion: 'Na⁺', rx: 'Major extracellular electrolyte; 0.9% NaCl injection; drug salts (diclofenac sodium).' },
+      Mg: { z: 12, name: 'Magnesium',  grp: 'Group 2 (Alkaline earth)', cls: 'Metal', ion: 'Mg²⁺', rx: 'Mg(OH)₂ ("milk of magnesia") antacid; MgSO₄·7H₂O (Epsom salt / IV therapy).' },
+      Al: { z: 13, name: 'Aluminium',  grp: 'Group 13', cls: 'Metal', ion: 'Al³⁺', rx: 'Aluminium hydroxide, Al(OH)₃, used in antacid formulations.' },
+      P:  { z: 15, name: 'Phosphorus', grp: 'Group 15', cls: 'Nonmetal', ion: 'PO₄³⁻ (phosphate)', rx: 'Phosphoric acid (H₃PO₄) in buffers; calcium phosphate tablet excipient.' },
+      S:  { z: 16, name: 'Sulfur',     grp: 'Group 16', cls: 'Nonmetal', ion: 'S²⁻ / SO₄²⁻', rx: 'Sulfate salts in pharmacy: FeSO₄, MgSO₄, CuSO₄·5H₂O.' },
+      Cl: { z: 17, name: 'Chlorine',   grp: 'Group 17 (Halogen)', cls: 'Nonmetal', ion: 'Cl⁻', rx: 'Chloride in 0.9% saline (NaCl), KCl supplements, and gastric HCl.' },
+      K:  { z: 19, name: 'Potassium',  grp: 'Group 1 (Alkali metal)', cls: 'Metal', ion: 'K⁺', rx: 'Essential intracellular electrolyte; KCl supplements.' },
+      Ca: { z: 20, name: 'Calcium',    grp: 'Group 2 (Alkaline earth)', cls: 'Metal', ion: 'Ca²⁺', rx: 'CaCO₃ antacids & supplements; Ca₃(PO₄)₂ tablet excipient.' },
+      Fe: { z: 26, name: 'Iron',       grp: 'Group 8 (Transition metal)', cls: 'Metal', ion: 'Fe²⁺, Fe³⁺', rx: 'Iron(II) sulfate (ferrous sulfate, FeSO₄) for iron-deficiency anaemia.' },
+      Cu: { z: 29, name: 'Copper',     grp: 'Group 11 (Transition metal)', cls: 'Metal', ion: 'Cu⁺, Cu²⁺', rx: 'Copper(II) sulfate pentahydrate (CuSO₄·5H₂O) hydrate example.' },
+      Br: { z: 35, name: 'Bromine',    grp: 'Group 17 (Halogen)', cls: 'Nonmetal', ion: 'Br⁻', rx: 'Halogen forming −1 bromide anions (e.g., KBr).' },
+      Tc: { z: 43, name: 'Technetium', grp: 'Group 7 (Transition metal)', cls: 'Metal', ion: 'Radiotracer', rx: 'Technetium-99m (⁹⁹ᵐTc) used in ~85% of nuclear medicine diagnostic scans.' },
+      I:  { z: 53, name: 'Iodine',     grp: 'Group 17 (Halogen)', cls: 'Nonmetal', ion: 'I⁻', rx: 'Iodine antiseptics (e.g., povidone-iodine) and thyroid health.' },
+      Ba: { z: 56, name: 'Barium',     grp: 'Group 2 (Alkaline earth)', cls: 'Metal', ion: 'Ba²⁺', rx: 'Insoluble barium sulfate (BaSO₄) used as a GI X-ray contrast agent.' }
+    };
+
+    // Compact Periods 1-6 layout for the Interactive Mini Periodic Table
+    const PT_LAYOUT = [
+      // Row 1
+      [1,'H','nonmetal',1], [2,'He','nonmetal',18],
+      // Row 2
+      [3,'Li','metal',1], [4,'Be','metal',2], [5,'B','metalloid',13], [6,'C','nonmetal',14], [7,'N','nonmetal',15], [8,'O','nonmetal',16], [9,'F','nonmetal',17], [10,'Ne','nonmetal',18],
+      // Row 3
+      [11,'Na','metal',1], [12,'Mg','metal',2], [13,'Al','metal',13], [14,'Si','metalloid',14], [15,'P','nonmetal',15], [16,'S','nonmetal',16], [17,'Cl','nonmetal',17], [18,'Ar','nonmetal',18],
+      // Row 4
+      [19,'K','metal',1], [20,'Ca','metal',2], [21,'Sc','metal',3], [22,'Ti','metal',4], [23,'V','metal',5], [24,'Cr','metal',6], [25,'Mn','metal',7], [26,'Fe','metal',8], [27,'Co','metal',9], [28,'Ni','metal',10], [29,'Cu','metal',11], [30,'Zn','metal',12], [31,'Ga','metal',13], [32,'Ge','metalloid',14], [33,'As','metalloid',15], [34,'Se','nonmetal',16], [35,'Br','nonmetal',17], [36,'Kr','nonmetal',18],
+      // Row 5
+      [37,'Rb','metal',1], [38,'Sr','metal',2], [39,'Y','metal',3], [40,'Zr','metal',4], [41,'Nb','metal',5], [42,'Mo','metal',6], [43,'Tc','metal',7], [44,'Ru','metal',8], [45,'Rh','metal',9], [46,'Pd','metal',10], [47,'Ag','metal',11], [48,'Cd','metal',12], [49,'In','metal',13], [50,'Sn','metal',14], [51,'Sb','metalloid',15], [52,'Te','metalloid',16], [53,'I','nonmetal',17], [54,'Xe','nonmetal',18],
+      // Row 6 (main + Ba)
+      [55,'Cs','metal',1], [56,'Ba','metal',2], [72,'Hf','metal',4], [73,'Ta','metal',5], [74,'W','metal',6], [75,'Re','metal',7], [76,'Os','metal',8], [77,'Ir','metal',9], [78,'Pt','metal',10], [79,'Au','metal',11], [80,'Hg','metal',12], [81,'Tl','metal',13], [82,'Pb','metal',14], [83,'Bi','metal',15], [84,'Po','metalloid',16], [85,'At','metalloid',17], [86,'Rn','nonmetal',18]
+    ];
+
+    /* ==========================================================================
+       HELPER FUNCTIONS & GATING LOGIC
+       ========================================================================== */
+    function isExamUnlocked() {
+      return state.completedLessons.length === 6 || state.instructorPreview;
+    }
+
+    function isUnit3Unlocked() {
+      return state.exam.passed === true;
+    }
+
+    function checkLessonCompletion(lessonNum) {
+      const qs = SELF_CHECKS[lessonNum];
+      let allAnswered = true;
+      for (let i = 0; i < qs.length; i++) {
+        if (!state.selfChecks[`${lessonNum}-${i}`]?.answered) {
+          allAnswered = false;
+          break;
+        }
+      }
+      if (allAnswered && !state.completedLessons.includes(lessonNum)) {
+        state.completedLessons.push(lessonNum);
+        state.completedLessons.sort((a, b) => a - b);
+        saveState();
+      }
+    }
+
+    function showNotice(title, msg) {
+      document.getElementById('noticeTitle').textContent = title;
+      document.getElementById('noticeMessage').innerHTML = msg;
+      document.getElementById('noticeModal').classList.add('open');
+    }
+
+    function navigateTo(view) {
+      if (view === 'unit3' && !isUnit3Unlocked()) {
+        showNotice('Unit 3 Locked', 'You must pass the <strong>Final Mastery Exam</strong> with a score of <strong>80% or higher (≥ 15/18)</strong> to unlock Unit 3: Chemical Bonding and Molecular Shape.');
+        return;
+      }
+      state.currentView = view;
+      saveState();
+      closeMobileDrawer();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==========================================================================
+       SIDEBAR RENDERING
+       ========================================================================== */
+    function renderSidebar() {
+      const completedCount = state.completedLessons.length;
+      document.getElementById('sidebarLessonCount').textContent = `${completedCount} / 6`;
+      document.getElementById('mobileProgressBadge').textContent = `${completedCount}/6`;
+      document.getElementById('sidebarProgressFill').style.width = `${(completedCount / 6) * 100}%`;
+
+      const pill = document.getElementById('sidebarExamPill');
+      if (state.exam.passed) {
+        pill.className = 'exam-status-pill passed';
+        pill.textContent = `Exam Passed (${state.exam.bestScore}/18)`;
+      } else if (isExamUnlocked()) {
+        pill.className = 'exam-status-pill ready';
+        pill.textContent = state.exam.attempts > 0 ? `Exam Ready (Best: ${state.exam.bestScore}/18)` : 'Exam: Unlocked & Ready';
+      } else {
+        pill.className = 'exam-status-pill';
+        pill.textContent = 'Exam: Locked (Complete 6 Lessons)';
+      }
+
+      document.getElementById('instructorToggle').checked = state.instructorPreview;
+
+      const nav = document.getElementById('sidebarNav');
+      const items = [
+        { id: 'overview', label: 'Course Overview & Map', icon: iconHome() }
+      ];
+
+      for (let i = 1; i <= 6; i++) {
+        const done = state.completedLessons.includes(i);
+        items.push({
+          id: `lesson-${i}`,
+          label: `Lesson ${i}: ${LESSON_TITLES[i]}`,
+          icon: done ? iconCheck() : iconCircle(i)
+        });
+      }
+
+      const examReady = isExamUnlocked();
+      items.push({
+        id: 'exam',
+        label: 'Final Mastery Exam (18 Qs)',
+        sub: state.exam.passed ? `Passed • ${state.exam.bestScore}/18` : (examReady ? 'Unlocked • Pass ≥ 80%' : 'Locked • Finish Lessons 1–6'),
+        icon: state.exam.passed ? iconAward() : (examReady ? iconUnlock() : iconLock())
+      });
+
+      const u3Open = isUnit3Unlocked();
+      items.push({
+        id: 'unit3',
+        label: 'Unit 3: Chemical Bonding & Shape',
+        sub: u3Open ? 'Unlocked — Ready to Proceed' : 'Locked • Requires ≥ 80% on Exam',
+        icon: u3Open ? iconArrowRight() : iconLock(),
+        locked: !u3Open
+      });
+
+      nav.innerHTML = items.map(item => `
+        <button class="nav-item ${state.currentView === item.id ? 'active' : ''} ${item.locked ? 'locked' : ''}"
+                data-nav="${item.id}">
+          <span class="nav-icon">${item.icon}</span>
+          <span class="nav-label">
+            ${item.label}
+            ${item.sub ? `<span class="nav-sub">${item.sub}</span>` : ''}
+          </span>
+        </button>
+      `).join('');
+
+      nav.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+    }
+
+    /* Inline SVG Icons */
+    function iconHome() { return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5z"/></svg>`; }
+    function iconCheck() { return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#4ADE80" stroke-width="2"/><path d="M8 12.5l2.5 2.5 5.5-5.5"/></svg>`; }
+    function iconCircle(n) { return `<span style="width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:0.7rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">${n}</span>`; }
+    function iconLock() { return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`; }
+    function iconUnlock() { return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>`; }
+    function iconAward() { return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg>`; }
+    function iconArrowRight() { return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>`; }
+
+    /* ==========================================================================
+       VIEW RENDERERS
+       ========================================================================== */
+    function renderApp() {
+      renderSidebar();
+      const main = document.getElementById('mainContent');
+      const v = state.currentView;
+
+      if (v === 'overview') {
+        main.innerHTML = renderOverview();
+      } else if (v.startsWith('lesson-')) {
+        const num = parseInt(v.split('-')[1], 10);
+        main.innerHTML = renderLesson(num);
+        bindLessonInteractions(num);
+      } else if (v === 'exam') {
+        main.innerHTML = renderExamView();
+        bindExamInteractions();
+      } else if (v === 'unit3') {
+        main.innerHTML = renderUnit3View();
+      }
+
+      // Bind generic data-nav buttons inside main content
+      main.querySelectorAll('[data-go]').forEach(el => {
+        el.addEventListener('click', () => navigateTo(el.dataset.go));
+      });
+    }
+
+    /* ---------------- OVERVIEW PAGE ---------------- */
+    function renderOverview() {
+      return `
+        <div class="hero-banner">
+          <div class="hero-eyebrow">University of Puthisastra • Faculty of Pharmacy</div>
+          <h1>Unit 2: Atoms, Molecules, and Ions</h1>
+          <p style="margin:0; font-size:1rem; max-width:740px; color:#E2E8F0;">
+            Welcome to your self-paced online learning module for <strong>General Chemistry for Pharmacy</strong>. Master atomic theory, subatomic structure, pharmaceutical isotopes, periodic trends, and IUPAC nomenclature independently before unlocking Unit 3.
+          </p>
+          <div class="hero-meta-grid">
+            <span><strong>Lecturer:</strong> MAO Kim Chhay</span>
+            <span><strong>Academic Year:</strong> 2026–2027</span>
+            <span><strong>Estimated Time:</strong> ~2 Hours (6 Lessons + Exam)</span>
+          </div>
+          <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;">
+            <button class="btn btn-primary" style="background:#14B8A6;" data-go="lesson-1">Start Lesson 1 →</button>
+            ${isExamUnlocked() ? `<button class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.35);" data-go="exam">Go to Final Mastery Exam</button>` : ''}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Unit 2 Learning Objectives</h2>
+          <p style="color:var(--text-muted); margin-bottom:16px;">By the end of this unit, you will be able to:</p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <div style="margin-bottom:6px;"><span class="badge badge-teal">EXPLAIN • Understand</span></div>
+              <p>Dalton's atomic theory and the laws that support it, and identify which postulates were later revised.</p>
+            </div>
+            <div class="mini-card">
+              <div style="margin-bottom:6px;"><span class="badge badge-teal">DESCRIBE • Understand</span></div>
+              <p>The experiments that revealed the electron, nucleus, and neutron, and compare the three subatomic particles.</p>
+            </div>
+            <div class="mini-card">
+              <div style="margin-bottom:6px;"><span class="badge badge-navy">CALCULATE • Apply</span></div>
+              <p>The numbers of protons, neutrons, and electrons in atoms and ions from their symbols.</p>
+            </div>
+            <div class="mini-card">
+              <div style="margin-bottom:6px;"><span class="badge badge-navy">CLASSIFY • Apply · Analyse</span></div>
+              <p>Elements as metals, nonmetals, or metalloids and predict common ion charges from the periodic table.</p>
+            </div>
+            <div class="mini-card" style="grid-column: 1 / -1;">
+              <div style="margin-bottom:6px;"><span class="badge badge-navy">WRITE &amp; NAME • Apply</span></div>
+              <p>Formulas of ionic and molecular compounds, acids, bases, and hydrates using IUPAC rules.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3-Step Self-Paced Progression Guide</h2>
+          <div class="grid-3">
+            <div class="mini-card" style="border-top:4px solid var(--teal);">
+              <div style="font-weight:800; color:var(--teal); font-size:0.82rem; margin-bottom:4px;">STEP 1 • STUDY &amp; PRACTICE</div>
+              <h4>Complete All 6 Lessons</h4>
+              <p>Read each lesson's clinical notes, explore the interactive widgets, and complete the 4-question <strong>Quick Self-Check</strong> at the end of every lesson.</p>
+            </div>
+            <div class="mini-card" style="border-top:4px solid var(--navy);">
+              <div style="font-weight:800; color:var(--navy); font-size:0.82rem; margin-bottom:4px;">STEP 2 • MASTER THE EXAM</div>
+              <h4>Pass Final Exam (≥ 80%)</h4>
+              <p>Once all 6 lessons are complete, the <strong>18-question Final Mastery Exam</strong> unlocks. Score at least <strong>15/18 (80%)</strong> to demonstrate mastery.</p>
+            </div>
+            <div class="mini-card" style="border-top:4px solid var(--success);">
+              <div style="font-weight:800; color:var(--success); font-size:0.82rem; margin-bottom:4px;">STEP 3 • ADVANCE</div>
+              <h4>Unlock Unit 3</h4>
+              <p>Earn your <strong>Unit 2 Mastery Badge</strong> and automatically unlock <strong>Unit 3: Chemical Bonding and Molecular Shape</strong>.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- LESSONS 1–6 ---------------- */
+    function renderLesson(num) {
+      const bodies = {
+        1: lesson1Content(),
+        2: lesson2Content(),
+        3: lesson3Content(),
+        4: lesson4Content(),
+        5: lesson5Content(),
+        6: lesson6Content()
+      };
+      const done = state.completedLessons.includes(num);
+      const nextBtn = num < 6
+        ? `<button class="btn btn-primary" ${done ? '' : 'disabled'} data-go="lesson-${num + 1}">Continue to Lesson ${num + 1} →</button>`
+        : `<button class="btn btn-success" ${isExamUnlocked() ? '' : 'disabled'} data-go="exam">Proceed to Final Mastery Exam →</button>`;
+
+      return `
+        <article class="card">
+          <div class="lesson-header">
+            <div class="lesson-meta-row">
+              <span class="badge badge-teal">Lesson ${num} of 6</span>
+              <span class="badge badge-navy">~15–20 min study</span>
+              ${done ? '<span class="badge badge-success">✓ Completed</span>' : ''}
+            </div>
+            <h1 style="margin:0; font-size:1.65rem;">${LESSON_TITLES[num]}</h1>
+          </div>
+          ${bodies[num]}
+        </article>
+
+        ${renderSelfCheckSection(num)}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:20px;">
+          <button class="btn btn-outline" data-go="${num === 1 ? 'overview' : `lesson-${num - 1}`}">
+            ← ${num === 1 ? 'Course Overview' : `Lesson ${num - 1}`}
+          </button>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            ${!done ? `<span style="font-size:0.82rem; color:var(--text-muted);">Complete all 4 Self-Check questions above to unlock next step</span>` : ''}
+            ${nextBtn}
+          </div>
+        </div>
+      `;
+    }
+
+    function lesson1Content() {
+      return `
+        <div class="objectives-box">
+          <h3>Learning Objectives</h3>
+          <ul>
+            <li><strong>Explain</strong> John Dalton's four atomic hypotheses (1808).</li>
+            <li><strong>Explain</strong> the Laws of Definite Proportions, Multiple Proportions, and Conservation of Mass.</li>
+            <li><strong>Identify</strong> which of Dalton's postulates were revised by modern experimental evidence.</li>
+          </ul>
+        </div>
+
+        <h3>1. Dalton's Atomic Theory (1808)</h3>
+        <p>In 1808, English scientist and schoolteacher <strong>John Dalton</strong> formulated the first modern atomic model of matter through four foundational hypotheses (Chang, 2008):</p>
+        <ol>
+          <li><strong>Elements are composed of extremely small particles called atoms.</strong></li>
+          <li><strong>All atoms of a given element are identical</strong> in size, mass, and chemical properties; atoms of different elements are different.</li>
+          <li><strong>Compounds contain atoms of more than one element</strong>, combined in a whole-number or simple-fraction ratio.</li>
+          <li><strong>A chemical reaction only separates, combines, or rearranges atoms</strong>; atoms are not created or destroyed.</li>
+        </ol>
+
+        <h3>2. Three Foundational Laws Supporting Atomic Theory</h3>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>Law of Definite Proportions</h4>
+            <p style="font-size:0.8rem; color:var(--teal); font-weight:700;">Joseph Proust (1799)</p>
+            <p>Different samples of the same compound always contain its elements in the <strong>same proportion by mass</strong>.</p>
+            <p><strong>Example:</strong> Pure water (H<sub>2</sub>O) is always <strong>88.8% O</strong> and <strong>11.2% H</strong> by mass.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Law of Multiple Proportions</h4>
+            <p style="font-size:0.8rem; color:var(--teal); font-weight:700;">John Dalton</p>
+            <p>If two elements form more than one compound, the masses of one element that combine with a fixed mass of the other are in <strong>small whole-number ratios</strong>.</p>
+            <p><strong>Example:</strong> CO and CO<sub>2</sub> — mass of O per gram of C is in the ratio <strong>1 : 2</strong>.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Law of Conservation of Mass</h4>
+            <p style="font-size:0.8rem; color:var(--teal); font-weight:700;">Antoine Lavoisier</p>
+            <p>Matter can be neither created nor destroyed in a chemical reaction (Dalton's Hypothesis 4).</p>
+            <p><strong>Example:</strong> Total mass of reactants = total mass of products.</p>
+          </div>
+        </div>
+
+        <div class="worked-example">
+          <div class="worked-example-title">Worked Example — Law of Multiple Proportions</div>
+          <p style="margin:0;">
+            In carbon monoxide (<strong>CO</strong>), 1.00 g of carbon combines with <strong>1.33 g</strong> of oxygen.<br>
+            In carbon dioxide (<strong>CO<sub>2</sub></strong>), 1.00 g of carbon combines with <strong>2.67 g</strong> of oxygen.<br>
+            Dividing the two oxygen masses: <code>2.67 g / 1.33 g = 2.00</code> → a simple whole-number ratio of <strong>2 : 1</strong>.
+          </p>
+        </div>
+
+        <h3>3. Dalton's Theory: What Changed?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dalton's Hypothesis (1808)</th>
+                <th>Modern Understanding</th>
+                <th>Key Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Atoms are indivisible</strong></td>
+                <td><span class="badge badge-rose">Revised</span> Atoms contain smaller subatomic particles: electrons, protons, and neutrons.</td>
+                <td>Thomson (1897); Rutherford (1911); Chadwick (1932)</td>
+              </tr>
+              <tr>
+                <td><strong>2. All atoms of an element are identical</strong></td>
+                <td><span class="badge badge-rose">Revised</span> Atoms of one element can differ in mass (<strong>isotopes</strong>), though all share the same number of protons.</td>
+                <td>Isotopes, e.g., <sup>12</sup>C, <sup>13</sup>C, <sup>14</sup>C</td>
+              </tr>
+              <tr>
+                <td><strong>3. Fixed whole-number ratios</strong></td>
+                <td><span class="badge badge-success">Still Valid</span> Holds for chemical compounds.</td>
+                <td>Laws of definite &amp; multiple proportions</td>
+              </tr>
+              <tr>
+                <td><strong>4. Not created or destroyed</strong></td>
+                <td><span class="badge badge-amber">Qualified</span> Valid for all <em>chemical</em> reactions; <em>nuclear</em> reactions can change one element into another.</td>
+                <td>Radioactivity, nuclear medicine</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="clinical-callout">
+          <div class="clinical-header"><span class="rx-pill">Rx</span> Pharmacy &amp; Clinical Connection</div>
+          <p style="margin:0;">
+            <strong>Pharmacopoeial Quality Control</strong> relies directly on the <em>Law of Definite Proportions</em>: every pure batch of paracetamol (C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>) must have the exact same elemental mass percentages regardless of manufacturer. Meanwhile, producing medical radioisotopes in <strong>nuclear pharmacy</strong> highlights the boundary of Dalton's 4th postulate—nuclear reactions transmute elements, whereas chemical compounding only rearranges atoms.
+          </p>
+        </div>
+      `;
+    }
+
+    function lesson2Content() {
+      return `
+        <div class="objectives-box">
+          <h3>Learning Objectives</h3>
+          <ul>
+            <li><strong>Describe</strong> the landmark experiments by Thomson, Millikan, Geiger/Marsden/Rutherford, and Chadwick.</li>
+            <li><strong>Explain</strong> how Rutherford's gold-foil observations led to the nuclear model of the atom.</li>
+            <li><strong>Compare</strong> the symbol, mass, charge, and location of electrons, protons, and neutrons.</li>
+          </ul>
+        </div>
+
+        <h3>1. Discovering the Subatomic Particles</h3>
+        <div class="grid-4">
+          <div class="mini-card">
+            <span class="badge badge-teal">1897</span>
+            <h4 style="margin-top:8px;">Electron</h4>
+            <p><strong>J. J. Thomson</strong></p>
+            <p>Cathode rays are streams of negatively charged particles; measured their charge-to-mass ratio (<em>e/m</em>).</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-teal">1908–1917</span>
+            <h4 style="margin-top:8px;">Electron Charge</h4>
+            <p><strong>R. A. Millikan</strong></p>
+            <p>Oil-drop experiments measured the electron's charge: ≈ <strong>1.60 × 10<sup>−19</sup> C</strong>.</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-teal">1909–1911</span>
+            <h4 style="margin-top:8px;">Nucleus</h4>
+            <p><strong>Geiger, Marsden &amp; Rutherford</strong></p>
+            <p>α-particle scattering by gold foil revealed a tiny, dense, positive central nucleus.</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-teal">1932</span>
+            <h4 style="margin-top:8px;">Neutron</h4>
+            <p><strong>J. Chadwick</strong></p>
+            <p>Bombarding beryllium with α-particles emitted neutral particles slightly heavier than protons.</p>
+          </div>
+        </div>
+
+        <h3>2. Rutherford's Gold-Foil Experiment (Interactive Schematic)</h3>
+        <div class="widget-box">
+          <div class="widget-title">
+            <span>Click an Observation to Highlight the α-Particle Path</span>
+          </div>
+          <div class="chip-row" id="rutherfordBtns">
+            <button class="chip-btn active" data-ruth="all">Show All Paths</button>
+            <button class="chip-btn" data-ruth="straight">1. Most Pass Straight Through</button>
+            <button class="chip-btn" data-ruth="deflect">2. Some Deflected at Large Angles</button>
+            <button class="chip-btn" data-ruth="bounce">3. A Very Few Bounce Back</button>
+          </div>
+
+          <svg viewBox="0 0 620 200" style="width:100%; max-width:620px; height:auto; display:block; margin:0 auto 14px; background:#fff; border:1px solid var(--border); border-radius:8px;">
+            <!-- Alpha Source -->
+            <rect x="16" y="74" width="76" height="52" rx="6" fill="#0F2942"/>
+            <text x="54" y="96" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">α Source</text>
+            <text x="54" y="112" fill="#5EEAD4" font-size="10" text-anchor="middle">(+2 charge)</text>
+
+            <!-- Gold Foil Atoms -->
+            <rect x="295" y="16" width="12" height="168" fill="#FDE68A" opacity="0.45"/>
+            <text x="301" y="194" fill="#B45309" font-size="11" font-weight="700" text-anchor="middle">Thin Gold Foil</text>
+            <!-- Nuclei -->
+            <circle cx="301" cy="48" r="24" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <circle cx="301" cy="48" r="5" fill="#B45309"/>
+            <circle cx="301" cy="100" r="24" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <circle cx="301" cy="100" r="5" fill="#B45309"/>
+            <circle cx="301" cy="152" r="24" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <circle cx="301" cy="152" r="5" fill="#B45309"/>
+
+            <!-- Detector Screen -->
+            <path d="M 555 20 Q 595 100 555 180" fill="none" stroke="#0F2942" stroke-width="5" stroke-linecap="round"/>
+            <text x="550" y="194" fill="#0F2942" font-size="10" font-weight="700" text-anchor="middle">Detector</text>
+
+            <!-- Path 1: Straight -->
+            <g id="pathStraight">
+              <line x1="92" y1="80" x2="565" y2="80" stroke="#0D7377" stroke-width="2.5"/>
+              <line x1="92" y1="125" x2="565" y2="125" stroke="#0D7377" stroke-width="2.5"/>
+              <text x="435" y="72" fill="#0D7377" font-size="11" font-weight="700">Most pass straight through</text>
+            </g>
+
+            <!-- Path 2: Deflected -->
+            <g id="pathDeflect">
+              <path d="M 92 92 L 292 92 Q 305 92 315 74 L 460 22" fill="none" stroke="#D97706" stroke-width="2.5"/>
+              <text x="415" y="40" fill="#B45309" font-size="11" font-weight="700">Large-angle deflection</text>
+            </g>
+
+            <!-- Path 3: Bounce Back -->
+            <g id="pathBounce">
+              <path d="M 92 100 L 294 100 L 145 148" fill="none" stroke="#BE123C" stroke-width="2.8"/>
+              <text x="195" y="164" fill="#BE123C" font-size="11" font-weight="700">A very few bounce back!</text>
+            </g>
+          </svg>
+
+          <div id="rutherfordCaption" style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px 16px; font-size:0.9rem;">
+            <strong>Summary:</strong> Most α-particles pass straight through (empty space), some deflect at large angles (tiny positive nucleus), and a very few bounce straight back (extremely dense nucleus).
+          </div>
+          <p style="margin:10px 0 0; font-size:0.85rem; color:var(--text-muted);">
+            <strong>Scale Analogy:</strong> If an atom were the size of a sports stadium, its nucleus would be about the size of a <strong>marble</strong> (atomic radius ≈ 100 pm; nucleus ≈ 20,000 times smaller).
+          </p>
+        </div>
+
+        <h3>3. Comparing the Three Subatomic Particles (CODATA 2022)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Particle</th>
+                <th>Symbol</th>
+                <th>Mass (kg)</th>
+                <th>Charge (C)</th>
+                <th>Relative Charge</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Electron</strong></td>
+                <td>e<sup>−</sup></td>
+                <td>9.109 × 10<sup>−31</sup></td>
+                <td>−1.602 × 10<sup>−19</sup></td>
+                <td><strong>−1</strong></td>
+                <td>Outside the nucleus</td>
+              </tr>
+              <tr>
+                <td><strong>Proton</strong></td>
+                <td>p</td>
+                <td>1.6726 × 10<sup>−27</sup></td>
+                <td>+1.602 × 10<sup>−19</sup></td>
+                <td><strong>+1</strong></td>
+                <td>Nucleus</td>
+              </tr>
+              <tr>
+                <td><strong>Neutron</strong></td>
+                <td>n</td>
+                <td>1.6749 × 10<sup>−27</sup></td>
+                <td>0</td>
+                <td><strong>0</strong></td>
+                <td>Nucleus</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="worked-example">
+          <div class="worked-example-title">Worked Example — Proton vs. Electron Mass</div>
+          <p style="margin:0;">
+            <code>Mass ratio = (1.6726 × 10<sup>−27</sup> kg) / (9.109 × 10<sup>−31</sup> kg) ≈ 1836</code><br>
+            A proton is roughly <strong>1836 times heavier</strong> than an electron. Consequently, <strong>&gt; 99.9%</strong> of an atom's mass is concentrated in the nucleus.
+          </p>
+        </div>
+
+        <div class="clinical-callout">
+          <div class="clinical-header"><span class="rx-pill">Rx</span> Pharmacy &amp; Clinical Connection</div>
+          <p style="margin:0;">
+            J. J. Thomson's charge-to-mass ratio (<em>e/m</em>) discovery laid the foundation for <strong>Mass Spectrometry (MS)</strong>—an indispensable analytical instrument in pharmaceutical quality control and clinical toxicology for verifying drug identity, detecting impurities, and quantifying drug metabolites in patient plasma.
+          </p>
+        </div>
+      `;
+    }
+
+    function lesson3Content() {
+      return `
+        <div class="objectives-box">
+          <h3>Learning Objectives</h3>
+          <ul>
+            <li><strong>Define</strong> atomic number (<em>Z</em>) and mass number (<em>A</em>).</li>
+            <li><strong>Calculate</strong> protons, neutrons, and electrons from standard nuclide notation.</li>
+            <li><strong>Compare</strong> isotopes of hydrogen and carbon, and <strong>explain</strong> clinical applications of <sup>99m</sup>Tc, <sup>13</sup>C-urea, and deuterated drugs.</li>
+          </ul>
+        </div>
+
+        <h3>1. Atomic Number (<em>Z</em>) and Mass Number (<em>A</em>)</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Atomic Number (<em>Z</em>)</h4>
+            <p><strong><em>Z</em> = number of protons</strong></p>
+            <p>Defines the chemical element (every carbon atom has <em>Z</em> = 6). In a neutral atom, <em>Z</em> also equals the number of electrons.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Mass Number (<em>A</em>)</h4>
+            <p><strong><em>A</em> = protons + neutrons</strong></p>
+            <p>Total number of nucleons. Therefore: <strong>Number of neutrons = <em>A</em> − <em>Z</em></strong>.</p>
+          </div>
+        </div>
+
+        <div class="worked-example">
+          <div class="worked-example-title">Worked Example — Standard Nuclide Notation</div>
+          <p style="margin:0;">
+            In ${nuc(35, 17, 'Cl')}, the left superscript is mass number <em>A</em> = 35 and the left subscript is atomic number <em>Z</em> = 17 (often omitted as <sup>35</sup>Cl because Cl fixes <em>Z</em> = 17):<br>
+            • <strong>Protons</strong> = <em>Z</em> = <strong>17</strong><br>
+            • <strong>Neutrons</strong> = <em>A</em> − <em>Z</em> = 35 − 17 = <strong>18</strong><br>
+            • <strong>Electrons (neutral atom)</strong> = <em>Z</em> = <strong>17</strong>
+          </p>
+        </div>
+
+        <h3>2. Isotopes &amp; Interactive Nuclide Explorer</h3>
+        <p><strong>Isotopes</strong> are atoms with the same atomic number (<em>Z</em>) but different mass numbers (<em>A</em>) because they have different numbers of neutrons. <strong>Key idea:</strong> Isotopes of an element have almost identical chemical properties because chemistry is governed mainly by electrons—and electron count depends on <em>Z</em>, not <em>A</em>.</p>
+
+        <div class="widget-box">
+          <div class="widget-title"><span>Interactive Nuclide &amp; Isotope Explorer</span></div>
+          <div class="chip-row" id="isoBtns">
+            ${ISOTOPES_DATA.map((iso, idx) => `<button class="chip-btn ${idx === 0 ? 'active' : ''}" data-iso="${iso.id}">${iso.label}</button>`).join('')}
+          </div>
+          <div id="isoDisplay" style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:16px 18px;"></div>
+        </div>
+
+        <div class="clinical-callout">
+          <div class="clinical-header"><span class="rx-pill">Rx</span> Pharmacy &amp; Clinical Connection — Isotopes in Medicine</div>
+          <div class="grid-3" style="margin-top:10px; margin-bottom:0;">
+            <div class="mini-card" style="background:#fff;">
+              <h4>1. Diagnostic Imaging</h4>
+              <p><strong>Technetium-99m (<sup>99m</sup>Tc)</strong> is the radioisotope used in <strong>≈ 85%</strong> of nuclear-medicine diagnostic scans worldwide — around 30 million scans/year (OECD, 2019).</p>
+            </div>
+            <div class="mini-card" style="background:#fff;">
+              <h4>2. Breath Tests</h4>
+              <p>The <strong><sup>13</sup>C-urea breath test</strong> detects <em>Helicobacter pylori</em>. Bacterial urease releases <sup>13</sup>CO<sub>2</sub> measured in breath. <sup>13</sup>C is <strong>stable (non-radioactive)</strong> (Graham &amp; Miftahussurur, 2018).</p>
+            </div>
+            <div class="mini-card" style="background:#fff;">
+              <h4>3. Deuterated Drugs</h4>
+              <p><strong>Deutetrabenazine</strong> (2017) was the first FDA-approved deuterated drug: replacing specific <sup>1</sup>H atoms of tetrabenazine with <sup>2</sup>H alters how it is metabolised, improving dosing stability (Schmidt, 2017).</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function lesson4Content() {
+      return `
+        <div class="objectives-box">
+          <h3>Learning Objectives</h3>
+          <ul>
+            <li><strong>Describe</strong> the organisation of the 118 named elements into 7 periods and 18 groups.</li>
+            <li><strong>Classify</strong> elements as metals, nonmetals, or metalloids.</li>
+            <li><strong>Predict</strong> common ion charges for Groups 1, 2, 17, and 18 and connect them to pharmacy examples.</li>
+          </ul>
+        </div>
+
+        <h3>1. Organisation of the Periodic Table</h3>
+        <p>All <strong>118 elements</strong> are named (elements 113 Nh, 115 Mc, 117 Ts, and 118 Og were named in 2016, completing Period 7). Elements are arranged by <strong>increasing atomic number (<em>Z</em>)</strong> into <strong>7 horizontal rows (periods)</strong> and <strong>18 vertical columns (groups 1–18, IUPAC; 1A–8A main groups)</strong>. Elements in the same group share similar chemical properties.</p>
+        <ul>
+          <li><strong>Metals</strong> (left and centre): shiny, conductive, tend to lose electrons (form cations).</li>
+          <li><strong>Nonmetals</strong> (upper right + hydrogen): diverse physical states, tend to gain or share electrons.</li>
+          <li><strong>Metalloids</strong> (staircase border: B, Si, Ge, As, Sb, Te; note Po and At are classed as metalloids in Chang, 2008): intermediate properties.</li>
+        </ul>
+
+        <h3>2. Interactive Mini Periodic Table (Pharmacy Highlights)</h3>
+        <div class="widget-box">
+          <div class="widget-title"><span>Click any bold-bordered pharmacy element to inspect its ion &amp; clinical role</span></div>
+          <div class="pt-legend">
+            <span class="pt-legend-item"><span class="pt-swatch pt-metal"></span> Metals</span>
+            <span class="pt-legend-item"><span class="pt-swatch pt-nonmetal"></span> Nonmetals</span>
+            <span class="pt-legend-item"><span class="pt-swatch pt-metalloid"></span> Metalloids</span>
+            <span class="pt-legend-item"><span class="pt-swatch" style="border:2px solid var(--navy);background:#fff;"></span> Clickable Pharmacy Element</span>
+          </div>
+          <div class="ptable-grid" id="ptableGrid"></div>
+          <div id="ptDetailCard" style="margin-top:14px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:14px 18px; font-size:0.9rem;"></div>
+        </div>
+
+        <h3>3. Key Groups &amp; Predicted Ion Charges</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Group 1 (1A) · Alkali Metals</h4>
+            <p><strong>Elements:</strong> Li, Na, K, Rb, Cs, Fr</p>
+            <p>Very reactive metals; form <strong>+1 ions</strong>.</p>
+            <p><strong>Pharmacy:</strong> Na<sup>+</sup> and K<sup>+</sup> electrolytes; lithium carbonate (Li<sub>2</sub>CO<sub>3</sub>) in mood disorders.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Group 2 (2A) · Alkaline Earth Metals</h4>
+            <p><strong>Elements:</strong> Be, Mg, Ca, Sr, Ba, Ra</p>
+            <p>Reactive metals; form <strong>+2 ions</strong>.</p>
+            <p><strong>Pharmacy:</strong> Mg(OH)<sub>2</sub> and CaCO<sub>3</sub> antacids; insoluble BaSO<sub>4</sub> as an X-ray contrast agent.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Group 17 (7A) · Halogens</h4>
+            <p><strong>Elements:</strong> F, Cl, Br, I, At</p>
+            <p>Reactive nonmetals; form <strong>−1 ions</strong>.</p>
+            <p><strong>Pharmacy:</strong> Cl<sup>−</sup> in 0.9% saline; F<sup>−</sup> (sodium fluoride) in dental products; iodine antiseptics.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Group 18 (8A) · Noble Gases</h4>
+            <p><strong>Elements:</strong> He, Ne, Ar, Kr, Xe, Rn</p>
+            <p>Monatomic gases; very unreactive (a few compounds like XeF<sub>4</sub> exist).</p>
+            <p><strong>Pharmacy:</strong> Helium–oxygen mixtures (<strong>heliox</strong>) for breathing support.</p>
+          </div>
+        </div>
+
+        <div class="worked-example">
+          <div class="worked-example-title">Worked Example — Predicting Ion Charges</div>
+          <p style="margin:0;">
+            • <strong>Potassium (K)</strong> is in Group 1 → loses 1 e<sup>−</sup> → <strong>K<sup>+</sup></strong><br>
+            • <strong>Magnesium (Mg)</strong> is in Group 2 → loses 2 e<sup>−</sup> → <strong>Mg<sup>2+</sup></strong><br>
+            • <strong>Bromine (Br)</strong> is in Group 17 → gains 1 e<sup>−</sup> → <strong>Br<sup>−</sup></strong>
+          </p>
+        </div>
+
+        <div class="clinical-callout">
+          <div class="clinical-header"><span class="rx-pill">Rx</span> Pharmacy &amp; Clinical Connection</div>
+          <p style="margin:0;">
+            Periodic group chemistry directly guides clinical safety: Group 1 <strong>Li<sup>+</sup></strong> modulates neuronal signaling in bipolar disorder; Group 2 <strong>BaSO<sub>4</sub></strong> is safe as a GI X-ray contrast agent despite Ba<sup>2+</sup> toxicity because it is virtually insoluble; and Group 18 <strong>helium</strong> is inert and low-density, reducing airway resistance in <strong>heliox</strong> therapy.
+          </p>
+        </div>
+      `;
+    }
+
+    function lesson5Content() {
+      return `
+        <div class="objectives-box">
+          <h3>Learning Objectives</h3>
+          <ul>
+            <li><strong>Distinguish</strong> diatomic molecules, polyatomic molecules, and allotropes.</li>
+            <li><strong>Calculate</strong> protons, neutrons, and electrons in cations and anions.</li>
+            <li><strong>Identify</strong> common medicinal ions and <strong>compare</strong> ionic vs. molecular compounds.</li>
+          </ul>
+        </div>
+
+        <h3>1. Molecules &amp; Allotropes</h3>
+        <p>A <strong>molecule</strong> is an aggregate of at least two atoms in a definite arrangement held together by chemical bonds.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Diatomic Elements (7)</h4>
+            <p>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub></p>
+            <h4 style="margin-top:10px;">Diatomic Compounds</h4>
+            <p>HCl, CO, NO (two atoms of different elements)</p>
+          </div>
+          <div class="mini-card">
+            <h4>Polyatomic Molecules</h4>
+            <p>H<sub>2</sub>O, NH<sub>3</sub>, O<sub>3</sub>, C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub> (paracetamol) — most drug molecules are polyatomic.</p>
+            <h4 style="margin-top:10px;">Allotropes</h4>
+            <p>Distinct forms of the same element: <strong>O<sub>2</sub> and O<sub>3</sub></strong>; <strong>diamond and graphite</strong>.</p>
+          </div>
+        </div>
+
+        <h3>2. Ions: Cations &amp; Anions</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Cation (Positive Ion)</h4>
+            <p>Formed when an atom <strong>loses</strong> one or more electrons (metals usually).</p>
+            <p><code>Na → Na<sup>+</sup> + e<sup>−</sup></code> (11 p, 10 e<sup>−</sup> → charge +1)</p>
+          </div>
+          <div class="mini-card">
+            <h4>Anion (Negative Ion)</h4>
+            <p>Formed when an atom <strong>gains</strong> one or more electrons (nonmetals usually).</p>
+            <p><code>Cl + e<sup>−</sup> → Cl<sup>−</sup></code> (17 p, 18 e<sup>−</sup> → charge −1)</p>
+          </div>
+        </div>
+
+        <div class="worked-example">
+          <div class="worked-example-title">Worked Examples — Counting Rule: Electrons = Z − (ion charge)</div>
+          <p style="margin:0;">
+            • ${nuc(24, 12, 'Mg', '2+')}: 12 protons, 24 − 12 = 12 neutrons, 12 − (+2) = <strong>10 electrons</strong>.<br>
+            • ${nuc(37, 17, 'Cl', '−')}: 17 protons, 37 − 17 = 20 neutrons, 17 − (−1) = <strong>18 electrons</strong>.
+          </p>
+        </div>
+
+        <h3>3. Common Ions in Medicines</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Ion</th><th>Name</th><th>Found In (Pharmacy Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Na<sup>+</sup></strong></td><td>sodium</td><td>Sodium chloride injection; many drug salts (e.g., diclofenac sodium)</td></tr>
+              <tr><td><strong>K<sup>+</sup></strong></td><td>potassium</td><td>Potassium chloride supplements</td></tr>
+              <tr><td><strong>NH<sub>4</sub><sup>+</sup></strong></td><td>ammonium</td><td>Ammonium chloride</td></tr>
+              <tr><td><strong>OH<sup>−</sup></strong></td><td>hydroxide</td><td>Magnesium and aluminium hydroxide antacids</td></tr>
+              <tr><td><strong>HCO<sub>3</sub><sup>−</sup></strong></td><td>hydrogen carbonate (bicarbonate)</td><td>Sodium bicarbonate antacid and infusions</td></tr>
+              <tr><td><strong>CO<sub>3</sub><sup>2−</sup></strong></td><td>carbonate</td><td>Calcium carbonate supplements; lithium carbonate</td></tr>
+              <tr><td><strong>SO<sub>4</sub><sup>2−</sup></strong></td><td>sulfate</td><td>Iron(II) sulfate; magnesium sulfate</td></tr>
+              <tr><td><strong>PO<sub>4</sub><sup>3−</sup></strong></td><td>phosphate</td><td>Calcium phosphate (a tablet excipient)</td></tr>
+              <tr><td><strong>CH<sub>3</sub>COO<sup>−</sup></strong></td><td>acetate</td><td>Acetate buffers; zinc acetate</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4. Ionic vs. Molecular Compounds</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Ionic Compounds</th><th>Molecular Compounds</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Made of</strong></td><td>Cations and anions</td><td>Discrete molecules</td></tr>
+              <tr><td><strong>Usual elements</strong></td><td>Metal + nonmetal (or polyatomic ions)</td><td>Nonmetals only</td></tr>
+              <tr><td><strong>Held together by</strong></td><td>Electrostatic attraction in a 3D lattice</td><td>Covalent bonds (shared electrons)</td></tr>
+              <tr><td><strong>Formula represents</strong></td><td>Simplest ratio of ions (formula unit)</td><td>Actual number of atoms in one molecule</td></tr>
+              <tr><td><strong>Melting point</strong></td><td>Usually high (NaCl: 801 °C)</td><td>Usually lower (paracetamol: ≈ 169 °C, EDQM 2025)</td></tr>
+              <tr><td><strong>Pharmacy examples</strong></td><td>NaCl, CaCO<sub>3</sub>, MgSO<sub>4</sub>, KCl</td><td>H<sub>2</sub>O, CO<sub>2</sub>, aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>), paracetamol</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="clinical-callout">
+          <div class="clinical-header"><span class="rx-pill">Rx</span> Pharmacy &amp; Clinical Connection</div>
+          <p style="margin:0;">
+            Many active pharmaceutical ingredients are poorly water-soluble molecular compounds. Pharmaceutical scientists convert them into <strong>ionic salts</strong> (such as <em>diclofenac sodium</em>) to dramatically increase aqueous solubility, dissolution rate, and solid-state stability for oral tablets and IV injections.
+          </p>
+        </div>
+      `;
+    }
+
+    function lesson6Content() {
+      return `
+        <div class="objectives-box">
+          <h3>Learning Objectives</h3>
+          <ul>
+            <li><strong>Distinguish</strong> molecular formulas from empirical formulas.</li>
+            <li><strong>Write</strong> electrically neutral formulas for ionic compounds using charge-balancing rules.</li>
+            <li><strong>Name</strong> ionic compounds (Stock system &amp; hydrates), binary molecular compounds (Greek prefixes), binary acids, oxoacids, and bases using IUPAC rules.</li>
+          </ul>
+        </div>
+
+        <h3>1. Molecular vs. Empirical Formulas</h3>
+        <p>A <strong>molecular formula</strong> shows the exact number of atoms of each element in one molecule. An <strong>empirical formula</strong> shows the simplest whole-number ratio (divide subscripts by their greatest common factor). <strong>Note:</strong> Formulas of ionic compounds are <em>always empirical</em> (e.g., NaCl, not Na<sub>2</sub>Cl<sub>2</sub>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Compound</th><th>Molecular Formula</th><th>Empirical Formula</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hydrogen peroxide</td><td>H<sub>2</sub>O<sub>2</sub></td><td>HO</td></tr>
+              <tr><td>Glucose</td><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td>CH<sub>2</sub>O</td></tr>
+              <tr><td>Ascorbic acid (vitamin C)</td><td>C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></td><td>C<sub>3</sub>H<sub>4</sub>O<sub>3</sub></td></tr>
+              <tr><td>Hydrazine</td><td>N<sub>2</sub>H<sub>4</sub></td><td>NH<sub>2</sub></td></tr>
+              <tr><td>Paracetamol</td><td>C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub></td><td>C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub></td></tr>
+              <tr><td>Water</td><td>H<sub>2</sub>O</td><td>H<sub>2</sub>O</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Writing Formulas of Ionic Compounds</h3>
+        <div class="worked-example">
+          <div class="worked-example-title">Charge-Balancing Rule: Total (+) Charge = Total (−) Charge</div>
+          <p style="margin:0;">
+            • <strong>Magnesium hydroxide:</strong> Mg<sup>2+</sup> + OH<sup>−</sup> → <strong>Mg(OH)<sub>2</sub></strong> &nbsp;<code>(+2) + 2(−1) = 0</code> (use brackets for &gt;1 polyatomic ion)<br>
+            • <strong>Aluminium oxide:</strong> Al<sup>3+</sup> + O<sup>2−</sup> → <strong>Al<sub>2</sub>O<sub>3</sub></strong> &nbsp;<code>2(+3) + 3(−2) = 0</code><br>
+            • <strong>Calcium phosphate:</strong> Ca<sup>2+</sup> + PO<sub>4</sub><sup>3−</sup> → <strong>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></strong> &nbsp;<code>3(+2) + 2(−3) = 0</code><br>
+            • <strong>Iron(II) sulfate:</strong> Fe<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → <strong>FeSO<sub>4</sub></strong> &nbsp;<code>(+2) + (−2) = 0</code> (reduce 2:2 to 1:1)
+          </p>
+        </div>
+
+        <h3>3. IUPAC Nomenclature Systems</h3>
+        <div class="widget-box">
+          <div class="tab-bar" id="nomTabs">
+            <button class="tab-btn active" data-tab="ionic">1. Ionic &amp; Hydrates</button>
+            <button class="tab-btn" data-tab="molecular">2. Binary Molecular</button>
+            <button class="tab-btn" data-tab="acids">3. Acids</button>
+            <button class="tab-btn" data-tab="bases">4. Bases</button>
+          </div>
+          <div id="nomTabContent"></div>
+        </div>
+
+        <div class="clinical-callout">
+          <div class="clinical-header"><span class="rx-pill">Rx</span> Pharmacy &amp; Clinical Connection</div>
+          <p style="margin:0;">
+            Precise nomenclature prevents medication errors. Older medicine labels still display <strong>ferrous sulfate</strong> (iron(II) sulfate, FeSO<sub>4</sub>) or <strong>ferric chloride</strong> (iron(III) chloride, FeCl<sub>3</sub>). Furthermore, hydrates like <strong>magnesium sulfate heptahydrate (MgSO<sub>4</sub>·7H<sub>2</sub>O)</strong> contain substantial water mass that must be accounted for in compounding and IV dosage calculations.
+          </p>
+        </div>
+      `;
+    }
+
+    const NOM_TABS = {
+      ionic: `
+        <p><strong>Rules:</strong> Name the cation first, then the anion (monatomic anions end in <strong>-ide</strong>). For metals with multiple charges, use Roman numerals (Stock system: iron(II), iron(III)). For hydrates, append a Greek prefix + <em>hydrate</em>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Formula</th><th>Systematic IUPAC Name</th></tr></thead>
+            <tbody>
+              <tr><td>KBr</td><td>potassium bromide</td></tr>
+              <tr><td>Al<sub>2</sub>S<sub>3</sub></td><td>aluminium sulfide</td></tr>
+              <tr><td>NaHCO<sub>3</sub></td><td>sodium hydrogen carbonate</td></tr>
+              <tr><td>FeSO<sub>4</sub></td><td>iron(II) sulfate <em>(older: ferrous sulfate)</em></td></tr>
+              <tr><td>FeCl<sub>3</sub></td><td>iron(III) chloride <em>(older: ferric chloride)</em></td></tr>
+              <tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td>copper(II) sulfate pentahydrate</td></tr>
+              <tr><td>MgSO<sub>4</sub>·7H<sub>2</sub>O</td><td>magnesium sulfate heptahydrate</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      molecular: `
+        <p><strong>Greek Prefixes (1–10):</strong> 1 mono-, 2 di-, 3 tri-, 4 tetra-, 5 penta-, 6 hexa-, 7 hepta-, 8 octa-, 9 nona-, 10 deca-. Omit <em>mono-</em> on the first element. IUPAC retains prefix vowels (<em>tetraoxide</em>) except in <em>monoxide</em>. Common names kept: H<sub>2</sub>O (water), NH<sub>3</sub> (ammonia), CH<sub>4</sub> (methane).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Formula</th><th>Systematic Name</th></tr></thead>
+            <tbody>
+              <tr><td>CO</td><td>carbon monoxide</td></tr>
+              <tr><td>CO<sub>2</sub></td><td>carbon dioxide</td></tr>
+              <tr><td>N<sub>2</sub>O</td><td>dinitrogen oxide <em>(nitrous oxide, anaesthetic gas)</em></td></tr>
+              <tr><td>N<sub>2</sub>O<sub>4</sub></td><td>dinitrogen tetraoxide</td></tr>
+              <tr><td>PCl<sub>5</sub></td><td>phosphorus pentachloride</td></tr>
+              <tr><td>SF<sub>6</sub></td><td>sulfur hexafluoride</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      acids: `
+        <div class="grid-2">
+          <div class="mini-card" style="background:#fff;">
+            <h4>Binary Acids (yield H<sup>+</sup> in water)</h4>
+            <p><strong>Rule:</strong> <code>hydro- + root + -ic acid</code></p>
+            <ul style="padding-left:18px; margin:6px 0 0;">
+              <li>HCl(aq) — hydrochloric acid <em>(gastric acid)</em></li>
+              <li>HBr(aq) — hydrobromic acid</li>
+              <li>H<sub>2</sub>S(aq) — hydrosulfuric acid</li>
+            </ul>
+          </div>
+          <div class="mini-card" style="background:#fff;">
+            <h4>Oxoacids (contain H, O, and another element)</h4>
+            <p><strong>Rule:</strong> <code>-ate → -ic acid</code> &nbsp;|&nbsp; <code>-ite → -ous acid</code></p>
+            <ul style="padding-left:18px; margin:6px 0 0;">
+              <li>H<sub>2</sub>SO<sub>4</sub> — sulfuric acid</li>
+              <li>H<sub>2</sub>SO<sub>3</sub> — sulfurous acid</li>
+              <li>HNO<sub>3</sub> — nitric acid</li>
+              <li>H<sub>3</sub>PO<sub>4</sub> — phosphoric acid <em>(used in buffers)</em></li>
+            </ul>
+          </div>
+        </div>`,
+      bases: `
+        <p><strong>Base:</strong> Substance that yields OH<sup>−</sup> ions in water. <strong>Rule:</strong> metal name + <em>hydroxide</em>.</p>
+        <ul style="padding-left:20px;">
+          <li><strong>NaOH</strong> — sodium hydroxide</li>
+          <li><strong>Mg(OH)<sub>2</sub></strong> — magnesium hydroxide <em>("milk of magnesia" antacid)</em></li>
+          <li><strong>NH<sub>3</sub></strong> — ammonia <em>(weak base)</em></li>
+        </ul>`
+    };
+
+    /* ---------------- QUICK SELF-CHECK RENDERER ---------------- */
+    function renderSelfCheckSection(lessonNum) {
+      const qs = SELF_CHECKS[lessonNum];
+      const answeredCount = qs.filter((_, idx) => state.selfChecks[`${lessonNum}-${idx}`]?.answered).length;
+
+      return `
+        <section class="selfcheck-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div>
+              <h2 style="margin:0; font-size:1.25rem;">Quick Self-Check (Formative Assessment)</h2>
+              <p style="margin:2px 0 0; font-size:0.88rem; color:var(--text-muted);">Complete all 4 questions to mark Lesson ${lessonNum} as Complete. Immediate feedback is provided.</p>
+            </div>
+            <span class="badge ${answeredCount === 4 ? 'badge-success' : 'badge-teal'}">${answeredCount} / 4 Completed</span>
+          </div>
+
+          ${qs.map((q, idx) => renderSelfCheckQuestion(lessonNum, idx, q)).join('')}
+        </section>
+      `;
+    }
+
+    function renderSelfCheckQuestion(lessonNum, idx, q) {
+      const key = `${lessonNum}-${idx}`;
+      const saved = state.selfChecks[key];
+
+      if (q.type === 'mcq') {
+        return `
+          <div class="q-card" data-sc-key="${key}">
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="options-list">
+              ${q.options.map((opt, oIdx) => {
+                let cls = '';
+                if (saved?.answered) {
+                  if (oIdx === q.correct) cls = 'correct';
+                  else if (oIdx === saved.value) cls = 'incorrect';
+                }
+                return `<button class="option-btn ${cls}" data-sc-mcq="${key}" data-opt="${oIdx}">
+                  <strong>${String.fromCharCode(65 + oIdx)}.</strong> <span>${opt}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            ${saved?.answered ? `<div class="feedback-box ${saved.correct ? 'correct' : 'incorrect'}">
+              <strong>${saved.correct ? '✓ Correct!' : '✕ Not quite.'}</strong> ${q.explanation}
+            </div>` : ''}
+          </div>
+        `;
+      }
+
+      if (q.type === 'particles') {
+        const vals = saved?.value || { p: '', n: '', e: '' };
+        return `
+          <div class="q-card" data-sc-key="${key}">
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="particle-inputs">
+              <div class="input-group">
+                <label for="p-${key}">Protons (p)</label>
+                <input type="number" id="p-${key}" class="text-input" value="${vals.p}" placeholder="p" />
+              </div>
+              <div class="input-group">
+                <label for="n-${key}">Neutrons (n)</label>
+                <input type="number" id="n-${key}" class="text-input" value="${vals.n}" placeholder="n" />
+              </div>
+              <div class="input-group">
+                <label for="e-${key}">Electrons (e⁻)</label>
+                <input type="number" id="e-${key}" class="text-input" value="${vals.e}" placeholder="e⁻" />
+              </div>
+              <button class="btn btn-primary" style="padding:9px 16px;" data-sc-particles="${key}">Check Answer</button>
+            </div>
+            ${saved?.answered ? `<div class="feedback-box ${saved.correct ? 'correct' : 'incorrect'}">
+              <strong>${saved.correct ? '✓ Correct!' : '✕ Check your counts.'}</strong> ${q.explanation}
+            </div>` : ''}
+          </div>
+        `;
+      }
+
+      if (q.type === 'text') {
+        const val = saved?.value || '';
+        return `
+          <div class="q-card" data-sc-key="${key}">
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="particle-inputs">
+              <div class="input-group">
+                <label for="txt-${key}">Your Formula</label>
+                <input type="text" id="txt-${key}" class="text-input wide" value="${val}" placeholder="${q.placeholder}" />
+              </div>
+              <button class="btn btn-primary" style="padding:9px 16px;" data-sc-text="${key}">Check Answer</button>
+            </div>
+            ${saved?.answered ? `<div class="feedback-box ${saved.correct ? 'correct' : 'incorrect'}">
+              <strong>${saved.correct ? '✓ Correct!' : '✕ Not quite.'}</strong> ${q.explanation}
+            </div>` : ''}
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    /* ---------------- BIND LESSON INTERACTIONS ---------------- */
+    function bindLessonInteractions(lessonNum) {
+      // Lesson 2: Rutherford Interactive SVG
+      if (lessonNum === 2) {
+        const captions = {
+          all: '<strong>Summary:</strong> Most α-particles pass straight through (empty space), some deflect at large angles (tiny positive nucleus), and a very few bounce straight back (extremely dense nucleus).',
+          straight: '<strong>Observation 1 → Conclusion:</strong> Most α-particles passed straight through the gold foil → <strong>Most of the atom is empty space.</strong>',
+          deflect: '<strong>Observation 2 → Conclusion:</strong> Some α-particles were deflected at large angles → <strong>Positive charge is concentrated in a tiny central nucleus.</strong>',
+          bounce: '<strong>Observation 3 → Conclusion:</strong> A very few α-particles bounced straight back → <strong>The nucleus is extremely dense and contains most of the atom\'s mass.</strong>'
+        };
+        document.querySelectorAll('#rutherfordBtns .chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#rutherfordBtns .chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const mode = btn.dataset.ruth;
+            document.getElementById('pathStraight').style.opacity = (mode === 'all' || mode === 'straight') ? '1' : '0.12';
+            document.getElementById('pathDeflect').style.opacity = (mode === 'all' || mode === 'deflect') ? '1' : '0.12';
+            document.getElementById('pathBounce').style.opacity = (mode === 'all' || mode === 'bounce') ? '1' : '0.12';
+            document.getElementById('rutherfordCaption').innerHTML = captions[mode];
+          });
+        });
+      }
+
+      // Lesson 3: Isotope Explorer
+      if (lessonNum === 3) {
+        const renderIso = (id) => {
+          const iso = ISOTOPES_DATA.find(x => x.id === id) || ISOTOPES_DATA[0];
+          document.getElementById('isoDisplay').innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:20px;">
+              <div style="font-size:2rem; background:var(--teal-soft); color:var(--navy); padding:10px 18px; border-radius:10px;">
+                ${nuc(iso.A, iso.Z, iso.sym)}
+              </div>
+              <div style="flex:1; min-width:220px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <strong style="font-size:1.05rem; color:var(--navy);">${iso.name}</strong>
+                  <span class="badge ${iso.status.includes('Radioactive') ? 'badge-amber' : 'badge-success'}">${iso.status}</span>
+                </div>
+                <div style="font-size:0.92rem; margin-bottom:6px;">
+                  <strong>Protons:</strong> ${iso.p} &nbsp;|&nbsp; <strong>Neutrons:</strong> ${iso.n} &nbsp;|&nbsp; <strong>Electrons (neutral):</strong> ${iso.e}
+                </div>
+                <div style="font-size:0.88rem; color:var(--text-muted);">${iso.role}</div>
+              </div>
+            </div>
+          `;
+        };
+        renderIso(ISOTOPES_DATA[0].id);
+        document.querySelectorAll('#isoBtns .chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#isoBtns .chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderIso(btn.dataset.iso);
+          });
+        });
+      }
+
+      // Lesson 4: Interactive Mini Periodic Table
+      if (lessonNum === 4) {
+        const grid = document.getElementById('ptableGrid');
+        let html = '';
+        // Build 6 rows x 18 cols
+        const map = {};
+        PT_LAYOUT.forEach(item => {
+          const [z, sym, cat, col] = item;
+          let row = 1;
+          if (z >= 3 && z <= 10) row = 2;
+          else if (z >= 11 && z <= 18) row = 3;
+          else if (z >= 19 && z <= 36) row = 4;
+          else if (z >= 37 && z <= 54) row = 5;
+          else if (z >= 55) row = 6;
+          map[`${row}-${col}`] = { z, sym, cat };
+        });
+
+        for (let r = 1; r <= 6; r++) {
+          for (let c = 1; c <= 18; c++) {
+            const el = map[`${r}-${c}`];
+            if (!el) {
+              html += `<div class="pt-cell pt-empty"></div>`;
+            } else {
+              const isRx = Boolean(PT_PHARMACY[el.sym]);
+              html += `<div class="pt-cell pt-${el.cat} ${isRx ? 'pt-clickable' : ''}" ${isRx ? `data-el="${el.sym}"` : ''}>
+                <span class="pt-z">${el.z}</span>
+                <span>${el.sym}</span>
+              </div>`;
+            }
+          }
+        }
+        grid.innerHTML = html;
+
+        const showEl = (sym) => {
+          const d = PT_PHARMACY[sym];
+          grid.querySelectorAll('.pt-clickable').forEach(c => c.classList.toggle('selected', c.dataset.el === sym));
+          document.getElementById('ptDetailCard').innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+              <div style="background:var(--navy); color:#fff; width:52px; height:52px; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800;">
+                <span style="font-size:0.68rem; color:#5EEAD4;">Z=${d.z}</span>
+                <span style="font-size:1.15rem;">${sym}</span>
+              </div>
+              <div style="flex:1;">
+                <strong style="font-size:1.02rem; color:var(--navy);">${d.name}</strong> &nbsp;
+                <span class="badge badge-teal">${d.grp}</span> &nbsp;
+                <span class="badge badge-navy">${d.cls}</span>
+                <div style="margin-top:5px;"><strong>Common Ion:</strong> ${d.ion} &nbsp;|&nbsp; <strong>Pharmacy Connection:</strong> ${d.rx}</div>
+              </div>
+            </div>
+          `;
+        };
+        showEl('Na');
+        grid.querySelectorAll('.pt-clickable').forEach(cell => {
+          cell.addEventListener('click', () => showEl(cell.dataset.el));
+        });
+      }
+
+      // Lesson 6: Nomenclature Tabs
+      if (lessonNum === 6) {
+        const box = document.getElementById('nomTabContent');
+        box.innerHTML = NOM_TABS.ionic;
+        document.querySelectorAll('#nomTabs .tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#nomTabs .tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            box.innerHTML = NOM_TABS[btn.dataset.tab];
+          });
+        });
+      }
+
+      // Bind Self-Check MCQ buttons
+      document.querySelectorAll('[data-sc-mcq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.scMcq;
+          const [lNum, qIdx] = key.split('-').map(Number);
+          const chosen = Number(btn.dataset.opt);
+          const q = SELF_CHECKS[lNum][qIdx];
+          state.selfChecks[key] = { answered: true, correct: chosen === q.correct, value: chosen };
+          checkLessonCompletion(lNum);
+          saveState();
+          renderApp();
+        });
+      });
+
+      // Bind Self-Check Particle Inputs
+      document.querySelectorAll('[data-sc-particles]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.scParticles;
+          const [lNum, qIdx] = key.split('-').map(Number);
+          const p = document.getElementById(`p-${key}`).value.trim();
+          const n = document.getElementById(`n-${key}`).value.trim();
+          const e = document.getElementById(`e-${key}`).value.trim();
+          if (p === '' || n === '' || e === '') {
+            showNotice('Incomplete Input', 'Please enter numbers for protons, neutrons, and electrons before checking.');
+            return;
+          }
+          const q = SELF_CHECKS[lNum][qIdx];
+          const isCorrect = Number(p) === q.expected.p && Number(n) === q.expected.n && Number(e) === q.expected.e;
+          state.selfChecks[key] = { answered: true, correct: isCorrect, value: { p, n, e } };
+          checkLessonCompletion(lNum);
+          saveState();
+          renderApp();
+        });
+      });
+
+      // Bind Self-Check Text Inputs
+      document.querySelectorAll('[data-sc-text]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.scText;
+          const [lNum, qIdx] = key.split('-').map(Number);
+          const raw = document.getElementById(`txt-${key}`).value.trim();
+          if (!raw) {
+            showNotice('Empty Answer', 'Please type your chemical formula before checking.');
+            return;
+          }
+          const norm = raw.replace(/\s+/g, '').toLowerCase();
+          const q = SELF_CHECKS[lNum][qIdx];
+          const isCorrect = q.accepted.includes(norm);
+          state.selfChecks[key] = { answered: true, correct: isCorrect, value: raw };
+          checkLessonCompletion(lNum);
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    /* ---------------- FINAL MASTERY EXAM VIEW ---------------- */
+    function renderExamView() {
+      if (!isExamUnlocked()) {
+        return `
+          <div class="card">
+            <span class="badge badge-amber">Exam Locked</span>
+            <h1 style="margin:10px 0 8px;">Final Mastery Exam (18 Questions)</h1>
+            <p>Complete the Quick Self-Check in all 6 lessons to unlock the Final Mastery Exam. You need <strong>≥ 80% (15/18)</strong> to unlock Unit 3.</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;">
+              ${[1,2,3,4,5,6].map(n => {
+                const done = state.completedLessons.includes(n);
+                return `
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border:1px solid var(--border); border-radius:8px; background:${done ? 'var(--success-bg)' : '#F8FAFC'};">
+                    <div>
+                      <strong>Lesson ${n}:</strong> ${LESSON_TITLES[n]}
+                    </div>
+                    ${done
+                      ? `<span class="badge badge-success">✓ Completed</span>`
+                      : `<button class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;" data-go="lesson-${n}">Study Lesson ${n}</button>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.exam.submitted) {
+        return renderExamResults();
+      }
+
+      const answeredCount = Object.keys(state.exam.answers).length;
+      return `
+        <div class="card" style="margin-bottom:16px;">
+          <div class="lesson-meta-row">
+            <span class="badge badge-teal">Summative Assessment</span>
+            <span class="badge badge-navy">18 Questions • 3 per Lesson</span>
+            <span class="badge badge-amber">Passing Threshold: 80% (15/18)</span>
+          </div>
+          <h1 style="margin:0 0 8px;">Unit 2 Final Mastery Exam</h1>
+          <p style="margin:0; color:var(--text-muted);">
+            Select the best answer for each question. Answers and step-by-step workings will be revealed only after you submit the exam.
+          </p>
+        </div>
+
+        <div class="exam-sticky-bar">
+          <div><strong>Progress:</strong> <span id="examAnsweredCount">${answeredCount}</span> of 18 Answered</div>
+          <button class="btn btn-primary" style="background:#14B8A6;" id="submitExamBtn">Submit Final Exam</button>
+        </div>
+
+        ${EXAM_QUESTIONS.map((q, idx) => `
+          <div class="card" style="padding:20px 22px; margin-bottom:16px;">
+            <div style="font-size:0.76rem; font-weight:700; color:var(--teal); text-transform:uppercase; margin-bottom:6px;">Question ${idx + 1} of 18</div>
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="options-list">
+              ${q.options.map((opt, oIdx) => `
+                <button class="option-btn ${state.exam.answers[idx] === oIdx ? 'selected' : ''}" data-exam-q="${idx}" data-exam-opt="${oIdx}">
+                  <strong>${String.fromCharCode(65 + oIdx)}.</strong> <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+
+        <div style="text-align:right; margin-top:20px;">
+          <button class="btn btn-primary" style="padding:14px 28px; font-size:1rem;" id="submitExamBtnBottom">Submit Final Exam</button>
+        </div>
+      `;
+    }
+
+    function renderExamResults() {
+      const score = state.exam.lastScore;
+      const pct = Math.round((score / 18) * 1000) / 10;
+      const passed = (score / 18) >= 0.80;
+
+      // Analyze missed questions by lesson
+      const missedByLesson = {};
+      EXAM_QUESTIONS.forEach((q, idx) => {
+        if (state.exam.answers[idx] !== q.correct) {
+          missedByLesson[q.lesson] = (missedByLesson[q.lesson] || 0) + 1;
+        }
+      });
+
+      const headerBlock = passed ? `
+        <div class="mastery-badge">
+          <div style="font-size:2.4rem;">🏆</div>
+          <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:#A7F3D0; font-weight:700;">University of Puthisastra • General Chemistry for Pharmacy</div>
+          <h2>Unit 2 Mastery Badge Earned!</h2>
+          <p style="font-size:1.1rem; margin:6px 0 18px;">You scored <strong>${score} / 18 (${pct}%)</strong> — Passing Threshold (80%) Met!</p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button class="btn" style="background:#FFFFFF; color:var(--navy); padding:13px 24px;" data-go="unit3">Proceed to Unit 3: Chemical Bonding and Molecular Shape →</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.35);" id="retakeExamBtn">Retake Exam for Practice</button>
+          </div>
+        </div>
+      ` : `
+        <div class="fail-banner">
+          <span class="badge badge-rose">Did Not Meet 80% Threshold</span>
+          <h2 style="margin:10px 0 6px; color:var(--rose);">Score: ${score} / 18 (${pct}%) — Unit 3 Remains Locked</h2>
+          <p style="margin:0 0 16px;">You need at least <strong>15 / 18 (80%)</strong> to unlock Unit 3. Review the targeted lessons below, study the step-by-step Answer Key, and retake the exam.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <button class="btn btn-primary" id="retakeExamBtn">Retake Final Mastery Exam</button>
+            <button class="btn btn-outline" disabled>🔒 Score ≥ 80% (15/18) required to unlock Unit 3</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Targeted Review Plan</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Focus your study on the specific lessons where you missed questions:</p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${Object.keys(missedByLesson).sort((a,b) => a-b).map(lNum => `
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 16px; border:1px solid var(--rose-border); background:#FFF5F6; border-radius:8px;">
+                <div>
+                  <strong>Lesson ${lNum}: ${LESSON_TITLES[lNum]}</strong>
+                  <span class="badge badge-rose" style="margin-left:8px;">Missed ${missedByLesson[lNum]} of 3</span>
+                </div>
+                <button class="btn btn-navy" style="padding:7px 14px; font-size:0.82rem;" data-go="lesson-${lNum}">Review Lesson ${lNum}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        ${headerBlock}
+        <div class="card">
+          <h2>Complete 18-Question Answer Key &amp; Step-by-Step Workings</h2>
+          ${EXAM_QUESTIONS.map((q, idx) => {
+            const userAns = state.exam.answers[idx];
+            const isRight = userAns === q.correct;
+            return `
+              <div class="q-card" style="border-left:4px solid ${isRight ? 'var(--success)' : 'var(--rose)'};">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Question ${idx + 1} • Lesson ${q.lesson}</span>
+                  <span class="badge ${isRight ? 'badge-success' : 'badge-rose'}">${isRight ? '✓ Correct' : '✕ Incorrect'}</span>
+                </div>
+                <div class="q-prompt">${q.prompt}</div>
+                <div style="font-size:0.9rem; margin-bottom:8px;">
+                  <strong>Your answer:</strong> ${userAns !== undefined ? `${String.fromCharCode(65 + userAns)}. ${q.options[userAns]}` : 'Not answered'}<br>
+                  <strong>Correct answer:</strong> <span style="color:var(--success); font-weight:700;">${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}</span>
+                </div>
+                <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:10px 14px; font-size:0.87rem;">
+                  <strong>Working:</strong> ${q.working}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function bindExamInteractions() {
+      // Option selection
+      document.querySelectorAll('[data-exam-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.examQ);
+          const optIdx = Number(btn.dataset.examOpt);
+          state.exam.answers[qIdx] = optIdx;
+          saveState();
+          // Update UI without full scroll jump
+          document.querySelectorAll(`[data-exam-q="${qIdx}"]`).forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const counter = document.getElementById('examAnsweredCount');
+          if (counter) counter.textContent = Object.keys(state.exam.answers).length;
+        });
+      });
+
+      const handleSubmit = () => {
+        const answered = Object.keys(state.exam.answers).length;
+        if (answered < 18) {
+          showNotice('Incomplete Exam', `You have answered <strong>${answered} of 18</strong> questions. Please answer all 18 questions before submitting.`);
+          return;
+        }
+        let correctCount = 0;
+        EXAM_QUESTIONS.forEach((q, idx) => {
+          if (state.exam.answers[idx] === q.correct) correctCount++;
+        });
+        state.exam.submitted = true;
+        state.exam.attempts += 1;
+        state.exam.lastScore = correctCount;
+        if (state.exam.bestScore === null || correctCount > state.exam.bestScore) {
+          state.exam.bestScore = correctCount;
+        }
+        if ((correctCount / 18) >= 0.80) {
+          state.exam.passed = true;
+        }
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const topBtn = document.getElementById('submitExamBtn');
+      const botBtn = document.getElementById('submitExamBtnBottom');
+      if (topBtn) topBtn.addEventListener('click', handleSubmit);
+      if (botBtn) botBtn.addEventListener('click', handleSubmit);
+
+      const retakeBtn = document.getElementById('retakeExamBtn');
+      if (retakeBtn) {
+        retakeBtn.addEventListener('click', () => {
+          state.exam.answers = {};
+          state.exam.submitted = false;
+          saveState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+
+    /* ---------------- UNIT 3 UNLOCKED LANDING VIEW ---------------- */
+    function renderUnit3View() {
+      return `
+        <div class="hero-banner" style="background:linear-gradient(135deg, #064E3B 0%, #0D7377 60%, #0F2942 100%);">
+          <div class="hero-eyebrow">Module Unlocked • Next Course Ready</div>
+          <h1>Unit 3: Chemical Bonding and Molecular Shape</h1>
+          <p style="margin:0; font-size:1rem; max-width:740px; color:#E2E8F0;">
+            Congratulations on mastering Unit 2 with a best score of <strong>${state.exam.bestScore}/18</strong>! You have unlocked the next module in General Chemistry for Pharmacy.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>What You Will Learn in Unit 3</h2>
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>1. Ionic vs. Covalent Bonds</h4>
+              <p>Electron transfer between metals and nonmetals versus electron sharing between nonmetals in drug molecules.</p>
+            </div>
+            <div class="mini-card">
+              <h4>2. Lewis Structures</h4>
+              <p>Predicting molecular connectivity and electron arrangement using the octet/duet rules and key exceptions.</p>
+            </div>
+            <div class="mini-card">
+              <h4>3. VSEPR &amp; Molecular Geometry</h4>
+              <p>Predicting 3D shapes (linear, bent, trigonal planar, tetrahedral) that govern drug–receptor binding.</p>
+            </div>
+          </div>
+          <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-outline" data-go="overview">← Return to Unit 2 Overview</button>
+            <button class="btn btn-navy" data-go="exam">View Unit 2 Exam Results</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       GLOBAL EVENT LISTENERS (DRAWER, MODALS, TOGGLES)
+       ========================================================================== */
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function closeMobileDrawer() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+    });
+    overlay.addEventListener('click', closeMobileDrawer);
+
+    document.getElementById('instructorToggle').addEventListener('change', (e) => {
+      state.instructorPreview = e.target.checked;
+      saveState();
+      renderApp();
+    });
+
+    document.getElementById('openRefsBtn').addEventListener('click', () => {
+      document.getElementById('refsModal').classList.add('open');
+    });
+
+    document.getElementById('openResetBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('open');
+    });
+
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      document.getElementById('resetModal').classList.remove('open');
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.close).classList.remove('open');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    });
+
+    // Initial Boot
+    renderApp();
+  </script>
+</body>
+</html>
